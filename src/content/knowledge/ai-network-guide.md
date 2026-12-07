@@ -42,3 +42,14 @@ relatedLinks:
 2. **切完节点后记得清一次 Cookie 或开无痕**：有时候你已经从香港切到了美国，网页还是提示地区不可用，是因为浏览器缓存了刚才的地区拦截状态，清一下该站点缓存刷新即可。
 3. **AI 编程工具直接开 TUN 模式**：用 Cursor、Windsurf、GitHub Copilot、Claude Code 或 Python 调 API 时，别一个个去配环境变量了，在 **Clash Verge Rev** 里装好服务模式直接开 [TUN 模式](/knowledge/tun-vs-system-proxy/)，一劳永逸。
 4. **选一个多地区节点齐全的梯子**：像我们榜单前二的 [光年梯](/brands/guangnianti/)（89 元/年小包，优惠码 `GNT80`）和 [极连云](/brands/jilianyun/)（96 元/年，优惠码 `JLY888`），日常给 AI 单独固定一个低负载的日本或美国节点就非常省心。
+
+
+---
+
+## 三、AI 编程工具与 API 开发者专属排坑（Cursor / Claude Code / Python SDK）
+
+2026 年用 AI 写代码已经成为标配，但很多开发者明明浏览器里 ChatGPT / Claude 聊得飞起，一到 IDE 或终端调 API 就各种报错。下面把最常见的三个坑直接给你标出来：
+
+1. **Cursor / Windsurf 提示 `Connection failed` 或补全一直转圈**：先在 Clash Verge Rev 里开启 **TUN 模式**；如果依然偶尔卡顿，在 Cursor 设置里搜索 `HTTP/2`，尝试勾选 `Disable HTTP/2`（强制退回 HTTP/1.1 走代理往往立刻丝滑）。
+2. **Python `openai` / `anthropic` / `google-genai` SDK 报错 `APIConnectionError`**：检查当前终端是否继承了代理环境变量，或者在代码运行前显式导出 `HTTPS_PROXY=http://127.0.0.1:7897`；开启 TUN 模式后则无需每次手动设置。
+3. **注册与订阅付费 Plus / Pro 账号的网络建议**：注册和绑卡阶段尽量使用长期固定的美国或日本低负载节点，不要在付款页面中途切换国家节点，以免触发支付风控拦截。

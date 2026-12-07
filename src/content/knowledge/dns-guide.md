@@ -44,3 +44,33 @@ relatedLinks:
 1. **95% 的人保持默认 `Fake-IP` 就对了**：不需要手动改成 Redir-Host，现在的 Mihomo（Clash Verge Rev）和 sing-box 订阅默认配置已经把 Fake-IP 调校得很成熟。
 2. **遇到公司内网、NAS、局域网打印机连不上怎么办？** 把对应的内网域名（比如 `*.lan`、`*.local`、公司内网域名）加到客户端配置的 `fake-ip-filter` 列表里，或者在公司内网时段临时切换为系统代理。
 3. **怎么验证有没有 DNS 泄漏？** 连上节点后打开 `ipleak.net` 或 `browserleaks.com/dns`，如果检测到的 DNS 服务器所在地与你选的海外节点一致（或为 Cloudflare / Google 公共加密 DNS），没有出现国内本地运营商 DNS，就说明配置非常干净。
+
+
+---
+
+## 三、进阶实战：Clash Verge Rev 中一套干净稳健的 DNS 配置参考
+
+如果你喜欢自己动手微调配置文件，或者发现默认订阅在局域网/公司内网下偶发解析慢，可以在 Clash Verge Rev 的「全局扩展覆写（Merge）」里参考下面这段标准 `Fake-IP + DoH` 配置思路：
+
+```yaml
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+    - "+.msftconnecttest.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+```
+
+- **核心原理**：国内域名走加密 DoH（阿里/腾讯公共 DNS）秒出就近 CDN 节点，海外域名交给远端节点或 Cloudflare/Google DoH 解析，同时通过 `fake-ip-filter` 放行局域网设备与 Windows 网络连通性检测，既快又干净。
