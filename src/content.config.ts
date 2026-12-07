@@ -45,10 +45,20 @@ const reviews = defineCollection({
   }),
 });
 
+const longform = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/longform' }),
+  schema: z.object({
+    pageKey: z.string(),
+    title: z.string(),
+    updatedDate: z.string(),
+  }),
+});
+
 export const collections = {
   articles,
   guides,
   knowledge,
   research,
   reviews,
+  longform,
 };

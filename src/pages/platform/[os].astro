@@ -1,8 +1,10 @@
 ---
+import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { CLIENTS } from '../../data/clients';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const longforms = await getCollection('longform');
   const PLATFORMS = [
   {
     os: 'windows',
@@ -68,12 +70,23 @@ export function getStaticPaths() {
 
   return PLATFORMS.map((p) => ({
     params: { os: p.os },
-    props: { platform: p },
+    props: {
+      platform: p,
+      longformEntry: longforms.find((l) => l.data.pageKey === `platform-${p.os}`) || null,
+    },
   }));
 }
 
-const { platform } = Astro.props;
+const { platform, longformEntry } = Astro.props;
+const rendered = longformEntry ? await render(longformEntry) : null;
+const LongformContent = rendered?.Content;
 const matchedClients = CLIENTS.filter((c) => c.platforms.includes(platform.name));
+const headings = [
+  { depth: 2, slug: 'recommended', text: `适配 ${platform.name} 的主流客户端` },
+  ...(rendered?.headings || [
+    { depth: 2, slug: 'tips', text: `${platform.name} 配置核心要点` },
+  ]),
+];
 ---
 
 <ArticleLayout
@@ -83,7 +96,8 @@ const matchedClients = CLIENTS.filter((c) => c.platforms.includes(platform.name)
   noteId={`TN-OS-${platform.os.toUpperCase()}`}
   categoryLabel="设备使用指南"
   directAnswer={`${platform.desc} 当前已收录 ${matchedClients.length} 款适配 ${platform.name} 的主流梯子客户端。`}
-  updatedDate="2026-12-06"
+  updatedDate="2026-12-07"
+  headings={headings}
   breadcrumbs={[
     { name: '首页', href: '/' },
     { name: '使用指南', href: '/guides/' },
@@ -117,18 +131,24 @@ const matchedClients = CLIENTS.filter((c) => c.platforms.includes(platform.name)
     </tbody>
   </table>
 
-  <h2 id="tips">{platform.name} 配置核心要点</h2>
-  <ul>
-    {platform.tips.map((t) => <li>{t}</li>)}
-  </ul>
+  {LongformContent ? (
+    <LongformContent />
+  ) : (
+    <>
+      <h2 id="tips">{platform.name} 配置核心要点</h2>
+      <ul>
+        {platform.tips.map((t) => <li>{t}</li>)}
+      </ul>
 
-  <h2 id="workflow">{platform.name} 从零上手三步法</h2>
-  <ol>
-    <li><strong>先装对正版开源客户端：</strong>从上方对照表挑选一款适配 {platform.name} 的主力软件（桌面端首选 Clash Verge Rev，iOS 首选小火箭，安卓首选 v2rayNG）。</li>
-    <li><strong>导入订阅并切换规则模式：</strong>在梯子官网后台复制订阅链接粘贴导入，确认开启「规则模式（Rule）」，避免国内流量绕路。</li>
-    <li><strong>晚高峰实测选优：</strong>在晚上 20:30–22:30 跑一次 URL-Test 真连接测试，避开拥挤的 1 号热门节点，使用 AI 工具时避开香港节点固定日本/新加坡/美国。</li>
-  </ol>
+      <h2 id="workflow">{platform.name} 从零上手三步法</h2>
+      <ol>
+        <li><strong>先装对正版开源客户端：</strong>从上方对照表挑选一款适配 {platform.name} 的主力软件（桌面端首选 Clash Verge Rev，iOS 首选小火箭，安卓首选 v2rayNG）。</li>
+        <li><strong>导入订阅并切换规则模式：</strong>在梯子官网后台复制订阅链接粘贴导入，确认开启「规则模式（Rule）」，避免国内流量绕路。</li>
+        <li><strong>晚高峰实测选优：</strong>在晚上 20:30–22:30 跑一次 URL-Test 真连接测试，避开拥挤的 1 号热门节点，使用 AI 工具时避开香港节点固定日本/新加坡/美国。</li>
+      </ol>
 
-  <h2 id="picks">适合 {platform.name} 用户的 2026 梯子参考</h2>
-  <p>如果您还在挑选梯子服务，可直接查看 <a href="/ladder/ranking/">2026 六大梯子真实排行榜</a>：预算 100 元以内包年首选 <a href="/brands/guangnianti/">光年梯</a>（89 元/年，优惠码 <code>GNT80</code>）与 <a href="/brands/jilianyun/">极连云</a>（96 元/年，优惠码 <code>JLY888</code>），按月灵活付费可看 <a href="/brands/kuaili/">快狸</a> 与 <a href="/brands/sujie/">速界</a>。</p>
+      <h2 id="picks">适合 {platform.name} 用户的 2026 梯子参考</h2>
+      <p>如果您还在挑选梯子服务，可直接查看 <a href="/ladder/ranking/">2026 六大梯子真实排行榜</a>：预算 100 元以内包年首选 <a href="/brands/guangnianti/">光年梯</a>（89 元/年，优惠码 <code>GNT80</code>）与 <a href="/brands/jilianyun/">极连云</a>（96 元/年，优惠码 <code>JLY888</code>），按月灵活付费可看 <a href="/brands/kuaili/">快狸</a> 与 <a href="/brands/sujie/">速界</a>。</p>
+    </>
+  )}
 </ArticleLayout>

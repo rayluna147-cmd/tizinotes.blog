@@ -1,21 +1,30 @@
 ---
+import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { CLIENTS } from '../../data/clients';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const longforms = await getCollection('longform');
   return CLIENTS.map((client) => ({
     params: { slug: client.slug },
-    props: { client },
+    props: {
+      client,
+      longformEntry: longforms.find((l) => l.data.pageKey === `clients-${client.slug}`) || null,
+    },
   }));
 }
 
-const { client } = Astro.props;
+const { client, longformEntry } = Astro.props;
+const rendered = longformEntry ? await render(longformEntry) : null;
+const LongformContent = rendered?.Content;
 const title = `${client.name}完整教程：订阅导入、协议支持与配置指南｜TiziNotes`;
 const description = `${client.keyword}百科与使用指南：${client.summary} 支持平台：${client.platforms.join('、')}。`;
 const headings = [
   { depth: 2, slug: 'overview', text: '客户端定位与核心参数' },
-  { depth: 2, slug: 'steps', text: '梯子订阅导入与基础配置步骤' },
-  { depth: 2, slug: 'highlights', text: '核心特性与适用人群' },
+  ...(rendered?.headings || [
+    { depth: 2, slug: 'steps', text: '梯子订阅导入与基础配置步骤' },
+    { depth: 2, slug: 'highlights', text: '核心特性与适用人群' },
+  ]),
 ];
 ---
 
@@ -52,28 +61,34 @@ const headings = [
     </tbody>
   </table>
 
-  <h2 id="steps">梯子订阅导入与基础配置步骤</h2>
-  <ol>
-    <li><strong>获取官方安装包：</strong>务必从开源项目的官方 GitHub Releases 或 App Store 正版渠道下载，避免安装来源不明的第三方修改版。</li>
-    <li><strong>复制订阅链接：</strong>在梯子服务商后台复制对应格式（Clash YAML / 通用 Base64 / sing-box JSON）的订阅地址。</li>
-    <li><strong>导入配置并更新：</strong>在 {client.name} 的「订阅/配置（Profiles）」页面粘贴订阅链接并点击更新，确认节点列表成功加载。</li>
-    <li><strong>选择分流模式：</strong>日常使用建议开启「规则模式（Rule）」，让国内直连、海外走代理；若需终端或游戏全部接管，可按需开启 TUN 模式。</li>
-    <li><strong>测试延迟并连接：</strong>执行 URL-Test 真连接测试，挑选延迟低且稳定的节点开启连接。</li>
-  </ol>
+  {LongformContent ? (
+    <LongformContent />
+  ) : (
+    <>
+      <h2 id="steps">梯子订阅导入与基础配置步骤</h2>
+      <ol>
+        <li><strong>获取官方安装包：</strong>务必从开源项目的官方 GitHub Releases 或 App Store 正版渠道下载，避免安装来源不明的第三方修改版。</li>
+        <li><strong>复制订阅链接：</strong>在梯子服务商后台复制对应格式（Clash YAML / 通用 Base64 / sing-box JSON）的订阅地址。</li>
+        <li><strong>导入配置并更新：</strong>在 {client.name} 的「订阅/配置（Profiles）」页面粘贴订阅链接并点击更新，确认节点列表成功加载。</li>
+        <li><strong>选择分流模式：</strong>日常使用建议开启「规则模式（Rule）」，让国内直连、海外走代理；若需终端或游戏全部接管，可按需开启 TUN 模式。</li>
+        <li><strong>测试延迟并连接：</strong>执行 URL-Test 真连接测试，挑选延迟低且稳定的节点开启连接。</li>
+      </ol>
 
-  <h2 id="highlights">核心特性与适用人群</h2>
-  <ul>
-    {client.highlights.map((h) => <li>{h}</li>)}
-  </ul>
-  <p><strong>适用对象：</strong>{client.bestFor.join('、')}。</p>
+      <h2 id="highlights">核心特性与适用人群</h2>
+      <ul>
+        {client.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+      <p><strong>适用对象：</strong>{client.bestFor.join('、')}。</p>
 
-  <h2 id="pitfalls">使用 {client.name} 最容易踩的 3 个坑</h2>
-  <ol>
-    <li><strong>从非官方渠道下载修改版安装包：</strong>搜索引擎前排经常混杂带后门的仿冒下载站，务必认准开源项目官方 GitHub Releases 或 App Store 正版。</li>
-    <li><strong>误开全局模式导致国内变慢与流量偷跑：</strong>日常使用务必保持「规则模式（Rule / 配置）」，国内网站直连、海外走代理。</li>
-    <li><strong>长期不点更新订阅：</strong>梯子服务商不定期会更换入口 IP 或新增低负载节点，遇到节点集体超时时，先点一次「更新订阅」往往就能秒解决。</li>
-  </ol>
+      <h2 id="pitfalls">使用 {client.name} 最容易踩的 3 个坑</h2>
+      <ol>
+        <li><strong>从非官方渠道下载修改版安装包：</strong>搜索引擎前排经常混杂带后门的仿冒下载站，务必认准开源项目官方 GitHub Releases 或 App Store 正版。</li>
+        <li><strong>误开全局模式导致国内变慢与流量偷跑：</strong>日常使用务必保持「规则模式（Rule / 配置）」，国内网站直连、海外走代理。</li>
+        <li><strong>长期不点更新订阅：</strong>梯子服务商不定期会更换入口 IP 或新增低负载节点，遇到节点集体超时时，先点一次「更新订阅」往往就能秒解决。</li>
+      </ol>
 
-  <h2 id="brands">兼容 {client.name} 的 2026 核验梯子参考</h2>
-  <p>本站核验的六大品牌均支持标准订阅导入：轻中度包年首选 <a href="/brands/guangnianti/">#1 光年梯</a>（89 元/年，优惠码 <code>GNT80</code>），全形态与大流量看 <a href="/brands/jilianyun/">#2 极连云</a>（96 元/年或 399 元不限时 600G，优惠码 <code>JLY888</code>），按月中档可看 <a href="/brands/kuaili/">#3 快狸</a>（灵狸 35 元 250G，优惠码 <code>kl888</code>）。</p>
+      <h2 id="brands">兼容 {client.name} 的 2026 核验梯子参考</h2>
+      <p>本站核验的六大品牌均支持标准订阅导入：轻中度包年首选 <a href="/brands/guangnianti/">#1 光年梯</a>（89 元/年，优惠码 <code>GNT80</code>），全形态与大流量看 <a href="/brands/jilianyun/">#2 极连云</a>（96 元/年或 399 元不限时 600G，优惠码 <code>JLY888</code>），按月中档可看 <a href="/brands/kuaili/">#3 快狸</a>（灵狸 35 元 250G，优惠码 <code>kl888</code>）。</p>
+    </>
+  )}
 </ArticleLayout>

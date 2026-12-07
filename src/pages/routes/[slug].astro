@@ -1,23 +1,31 @@
 ---
+import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import RouteDiagram from '../../components/RouteDiagram.astro';
 import { ROUTES } from '../../data/routes';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const longforms = await getCollection('longform');
   return ROUTES.map((route) => ({
     params: { slug: route.slug },
-    props: { route },
+    props: {
+      route,
+      longformEntry: longforms.find((l) => l.data.pageKey === `routes-${route.slug}`) || null,
+    },
   }));
 }
 
-const { route } = Astro.props;
+const { route, longformEntry } = Astro.props;
+const rendered = longformEntry ? await render(longformEntry) : null;
+const LongformContent = rendered?.Content;
 const title = `${route.keyword}是什么？架构原理、晚高峰稳定性与选购避坑指南｜TiziNotes`;
 const description = `${route.name}深度技术解析：${route.summary} 了解其网络拓扑、晚高峰表现、成本区间与实操选购建议。`;
 const headings = [
   { depth: 2, slug: 'architecture', text: '网络架构与传输路径' },
-  { depth: 2, slug: 'stability', text: '晚高峰稳定性与成本分析' },
-  ...route.deepSections.map((s, idx) => ({ depth: 2, slug: `deep-${idx + 1}`, text: s.heading })),
-  { depth: 2, slug: 'pros-cons', text: '核心优势与局限性' },
+  ...(rendered?.headings || [
+    { depth: 2, slug: 'stability', text: '晚高峰稳定性与成本分析' },
+    ...route.deepSections.map((s, idx) => ({ depth: 2, slug: `deep-${idx + 1}`, text: s.heading })),
+  ]),
   { depth: 2, slug: 'compare', text: '与其他线路类型横向对比' },
 ];
 ---
@@ -51,19 +59,25 @@ const headings = [
 
   <RouteDiagram />
 
-  <h2 id="stability">晚高峰稳定性与成本分析</h2>
-  <ul>
-    <li><strong>晚高峰（20:00–23:30）稳定性：</strong>{route.peakStability}</li>
-    <li><strong>带宽与套餐成本区间：</strong>{route.costTier}</li>
-    <li><strong>核心链路节点：</strong>{route.hops.join(' → ')}</li>
-  </ul>
-
-  {route.deepSections.map((sec, idx) => (
+  {LongformContent ? (
+    <LongformContent />
+  ) : (
     <>
-      <h2 id={`deep-${idx + 1}`}>{sec.heading}</h2>
-      {sec.body.map((p) => <p>{p}</p>)}
+      <h2 id="stability">晚高峰稳定性与成本分析</h2>
+      <ul>
+        <li><strong>晚高峰（20:00–23:30）稳定性：</strong>{route.peakStability}</li>
+        <li><strong>带宽与套餐成本区间：</strong>{route.costTier}</li>
+        <li><strong>核心链路节点：</strong>{route.hops.join(' → ')}</li>
+      </ul>
+
+      {route.deepSections.map((sec, idx) => (
+        <>
+          <h2 id={`deep-${idx + 1}`}>{sec.heading}</h2>
+          {sec.body.map((p) => <p>{p}</p>)}
+        </>
+      ))}
     </>
-  ))}
+  )}
 
   <h2 id="pros-cons">核心优势与局限性</h2>
   <h3>适用场景</h3>

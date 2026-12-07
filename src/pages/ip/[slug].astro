@@ -1,21 +1,27 @@
 ---
+import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { IP_TYPES } from '../../data/ip';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const longforms = await getCollection('longform');
   return IP_TYPES.map((ip) => ({
     params: { slug: ip.slug },
-    props: { ip },
+    props: {
+      ip,
+      longformEntry: longforms.find((l) => l.data.pageKey === `ip-${ip.slug}`) || null,
+    },
   }));
 }
 
-const { ip } = Astro.props;
+const { ip, longformEntry } = Astro.props;
+const rendered = longformEntry ? await render(longformEntry) : null;
+const LongformContent = rendered?.Content;
 const title = `${ip.keyword}是什么？ASN特征、风控差异与避坑指南｜TiziNotes`;
 const description = `${ip.name}深度科普：${ip.summary} 厘清原生IP、家宽IP、住宅IP与机房IP的真实区别。`;
 const headings = [
   { depth: 2, slug: 'definition', text: '核心定义与 WHOIS / ASN 特征' },
-  ...ip.deepSections.map((s, idx) => ({ depth: 2, slug: `deep-${idx + 1}`, text: s.heading })),
-  { depth: 2, slug: 'use-cases', text: '典型适用场景与注意事项' },
+  ...(rendered?.headings || ip.deepSections.map((s, idx) => ({ depth: 2, slug: `deep-${idx + 1}`, text: s.heading }))),
   { depth: 2, slug: 'compare', text: '四类 IP 完整对照表' },
 ];
 ---
@@ -49,12 +55,16 @@ const headings = [
     <li><strong>风控评分表现：</strong>{ip.riskProfile}</li>
   </ul>
 
-  {ip.deepSections.map((sec, idx) => (
-    <>
-      <h2 id={`deep-${idx + 1}`}>{sec.heading}</h2>
-      {sec.body.map((p) => <p>{p}</p>)}
-    </>
-  ))}
+  {LongformContent ? (
+    <LongformContent />
+  ) : (
+    ip.deepSections.map((sec, idx) => (
+      <>
+        <h2 id={`deep-${idx + 1}`}>{sec.heading}</h2>
+        {sec.body.map((p) => <p>{p}</p>)}
+      </>
+    ))
+  )}
 
   <h2 id="use-cases">典型适用场景与注意事项</h2>
   <h3>适用场景</h3>

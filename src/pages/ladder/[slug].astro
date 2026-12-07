@@ -1,9 +1,11 @@
 ---
+import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import BrandCompare from '../../components/BrandCompare.astro';
 import { SITE } from '../../data/site';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const longforms = await getCollection('longform');
   const LADDER_TOPICS = [
     {
       slug: 'ranking',
@@ -194,13 +196,18 @@ export function getStaticPaths() {
 
   return LADDER_TOPICS.map((topic) => ({
     params: { slug: topic.slug },
-    props: { topic },
+    props: {
+      topic,
+      longformEntry: longforms.find((l) => l.data.pageKey === `ladder-${topic.slug}`) || null,
+    },
   }));
 }
 
-const { topic } = Astro.props;
+const { topic, longformEntry } = Astro.props;
+const rendered = longformEntry ? await render(longformEntry) : null;
+const LongformContent = rendered?.Content;
 const headings = [
-  ...topic.sections.map((s, idx) => ({ depth: 2, slug: `sec-${idx + 1}`, text: s.h2 })),
+  ...(rendered?.headings || topic.sections.map((s, idx) => ({ depth: 2, slug: `sec-${idx + 1}`, text: s.h2 }))),
   { depth: 2, slug: 'brand-matrix', text: '2026 六大核验梯子品牌横向对照表' },
 ];
 ---
@@ -226,12 +233,16 @@ const headings = [
     { label: '梯子客户端实验室', href: '/clients/' },
   ]}
 >
-  {topic.sections.map((sec, idx) => (
-    <>
-      <h2 id={`sec-${idx + 1}`}>{sec.h2}</h2>
-      {sec.paragraphs.map((p) => <p>{p}</p>)}
-    </>
-  ))}
+  {LongformContent ? (
+    <LongformContent />
+  ) : (
+    topic.sections.map((sec, idx) => (
+      <>
+        <h2 id={`sec-${idx + 1}`}>{sec.h2}</h2>
+        {sec.paragraphs.map((p) => <p>{p}</p>)}
+      </>
+    ))
+  )}
 
   <h2 id="brand-matrix">2026 六大核验梯子品牌横向对照表</h2>
   <p>以下为当前已完成官方套餐与优惠码核验的 6 家梯子品牌实时对照表，支持按线路、协议与客户端筛选，点击优惠码可直接复制：</p>
