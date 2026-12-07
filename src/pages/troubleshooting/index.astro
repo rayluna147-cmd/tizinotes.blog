@@ -47,4 +47,13 @@ const headings = [
 
   <h2 id="no-net">4. 关闭梯子后电脑无法上网</h2>
   <p>当客户端异常崩溃或强制结束进程时，Windows/macOS 的「系统代理」可能残留本地端口（如 <code>127.0.0.1:7897</code>）。解决方法：重新打开客户端并正常关闭「系统代理」，或在系统「网络和 Internet → 代理」中手动关闭代理服务器开关。</p>
+
+  <h2 id="cli-fail">5. 浏览器正常，但 Git / npm / Cursor / 终端超时</h2>
+  <p>这是因为命令行工具和部分桌面 IDE 默认不读取操作系统的 HTTP 代理设置。最省心的做法是在 <strong>Clash Verge Rev</strong> 中安装服务模式并开启 <strong>TUN 模式</strong>（开 TUN 后关闭系统代理），或者在当前终端临时导出 <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> 环境变量。</p>
+
+  <h2 id="ai-block">6. ChatGPT / Claude / Gemini 提示地区不可用</h2>
+  <p>九成是因为节点自动选到了香港。请在客户端切换为日本、新加坡或美国节点，清理该网站浏览器 Cookie 后刷新即可；长期使用建议在 Clash 里建独立 AI 策略组固定单一国家。</p>
+
+  <h2 id="plugin-conflict">7. 浏览器代理插件与客户端冲突</h2>
+  <p>如果你在 Chrome 里装了 SwitchyOmega、ZeroOmega 或其他 VPN 扩展，同时又开了桌面端 Clash Verge Rev，浏览器插件会强行劫持代理端口导致断网。日常直接把浏览器代理插件切为「系统代理」或禁用即可。</p>
 </ArticleLayout>

@@ -51,4 +51,11 @@ const description =
     <li><strong>公网直连梯子：</strong>推荐支持 VLESS + Reality 或 Hysteria2 的现代协议，并配合 Mihomo (Clash Verge) 或 sing-box 客户端使用。</li>
     <li><strong>多设备兼容需求：</strong>Trojan 与 Shadowsocks 几乎被所有桌面与移动端客户端原生支持，迁移成本最低。</li>
   </ul>
+
+  <h2 id="myths">关于代理协议的 3 个常见误区</h2>
+  <ol>
+    <li><strong>误区一：“新协议一定比老协议快”</strong> —— 错。在优质 BGP 中转或 IPLC/IEPL 专线上，决定速度上限的是跨境带宽和晚高峰负载，轻量的 Shadowsocks AEAD 往往比层层封装的重型协议吞吐更高、手机更省电。</li>
+    <li><strong>误区二：“Hysteria2 在所有宽带上都无敌”</strong> —— 错。Hysteria2 基于 UDP/QUIC，在丢包严重的直连弱网上提速很猛，但如果你的本地宽带运营商在晚高峰对 UDP 做严格限速（QoS），反而可能不如标准 TCP 协议稳。</li>
+    <li><strong>误区三：“普通用户需要自己手动写协议参数”</strong> —— 不需要。选好支持标准订阅的梯子（如 <a href="/brands/guangnianti/">光年梯</a>、<a href="/brands/jilianyun/">极连云</a>）并安装 <a href="/clients/clash-verge/">Clash Verge Rev</a> 或 <a href="/clients/shadowrocket/">Shadowrocket 小火箭</a>，一键导入订阅即可全自动识别。</li>
+  </ol>
 </ArticleLayout>
