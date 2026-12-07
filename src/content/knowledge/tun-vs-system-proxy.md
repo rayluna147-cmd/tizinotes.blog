@@ -86,3 +86,15 @@ TUN 模式不贴告示，它直接在你的操作系统底层**插了一张“�
 1. **同时开公司内网 VPN 导致断网**：如果你需要连公司 Cisco AnyConnect、EasyConnect 或企业 WireGuard 内网，**千万别和 TUN 模式同时开**，两张虚拟网卡会抢路由表。要用公司内网时，先关掉 TUN 切回「系统代理」。
 2. **关闭客户端后突然上不了网**：多半是异常强制退出导致系统代理残留了 `127.0.0.1:7897`。重新打开客户端再正常点一次关闭，或者进系统网络设置手动关掉代理开关即可瞬间恢复。
 3. **DNS 配合 Fake-IP 效果最好**：开 TUN 模式时，建议在客户端里保持默认的 `Fake-IP` 模式，避免本地 DNS 污染和泄漏（详见 [DNS 与 Fake-IP 原理](/knowledge/dns-guide/)）。
+
+
+---
+
+## 四、进阶排查：为什么开了 TUN 模式，某些软件还是连不上？
+
+绝大多数时候打开 TUN 模式就能一劳永逸，但如果你遇到极少数顽固软件依然超时，按下面四条逐一排查，99% 能定位：
+
+1. **检查是否开启了「严格路由（Strict Route）」**：在 Clash Verge Rev 的 TUN 设置里勾选 `strict-route`，可以防止部分绕过默认路由表的软件把数据包直接发给物理网卡。
+2. **排查 Windows 防火墙或杀毒软件拦截**：某些国产安全软件会把虚拟网卡驱动误判为异常网络接口并拦截出站流量。建议将 Clash Verge Rev 与 Mihomo 内核目录加入 Windows Defender 排除项。
+3. **WSL2（Windows Subsystem for Linux）网络互通**：Windows 11 用户在 WSL2 里如果发现走不了宿主机 TUN，只需在 `C:\Users\<用户名>\.wslconfig` 中添加 `networkingMode=mirrored` 并重启 WSL（`wsl --shutdown`），WSL2 就会直接共享宿主机的镜像网络与 TUN 分流，非常丝滑。
+4. **Docker Desktop 拉镜像提速**：如果宿主机开了 TUN 后 Docker 依然拉不动海外镜像，可以在 Docker Desktop → Settings → Resources → Proxies 中手动填入 `http://host.docker.internal:7897`，立刻跑满带宽。

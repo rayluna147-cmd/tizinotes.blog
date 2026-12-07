@@ -60,3 +60,22 @@ relatedLinks:
 ## 四、顺便科普：梯子里的 UDP 转发有什么用？
 
 平时刷网页、看视频绝大多数走的是 TCP 协议；但如果你需要用 **Discord 语音、Telegram 音视频通话、Zoom/Teams 会议、或者联机主机游戏**，就离不开 **UDP 转发（FullCone NAT）**。桌面端想完整跑通 UDP 流量，记得在 Clash Verge Rev 里开启 [TUN 模式](/knowledge/tun-vs-system-proxy/)，普通 HTTP 系统代理是不转发 UDP 的。
+
+
+---
+
+## 五、进阶硬核诊断：如何用两条命令看穿一条线路的真实底细？
+
+如果你懂一点命令行，不想听任何宣传话术，下面这两条命令能让你 30 秒看穿任何梯子节点的真实响应速度：
+
+### 1. 用 `curl` 测真实首字节耗时（TTFB）
+开启代理后在终端执行（以 `7897` 端口为例）：
+```bash
+curl -x http://127.0.0.1:7897 -o /dev/null -s -w "DNS:%{time_namelookup}s | Connect:%{time_connect}s | TLS:%{time_appconnect}s | TTFB:%{time_starttransfer}s | Total:%{time_total}s\n" https://www.google.com/generate_204
+```
+- **怎么看结果？** 重点盯住 `TTFB`（首字节返回时间）：亚太优质中转/专线节点通常在 `0.15s～0.35s` 之间；如果晚高峰超过 `1.5s`，说明该节点已经严重拥塞，直接换节点。
+
+### 2. 用浏览器「开发者工具（F12）」看真实加载瓶颈
+打开慢的海外网页按 `F12` 切到 `Network` 面板，刷新页面看时间条：
+- 如果绿色（Waiting / TTFB）特别长：说明跨境链路丢包或海外落地负载高；
+- 如果深绿色（DNS Lookup）特别长：说明你的客户端 DNS 没配好，切回 `Fake-IP` 模式通常立刻提速。
