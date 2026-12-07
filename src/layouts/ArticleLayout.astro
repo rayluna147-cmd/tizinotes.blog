@@ -100,7 +100,7 @@ const articleSchema = {
         </div>
       </header>
 
-      <div class="article-grid">
+      <div class={`article-grid ${tocHeadings.length > 0 ? 'has-toc' : 'no-toc'}`}>
         <div class="paper-sheet article-body">
           <slot />
 
@@ -225,8 +225,11 @@ const articleSchema = {
   }
 
   @media (min-width: 1080px) {
-    .article-grid {
+    .article-grid.has-toc {
       grid-template-columns: minmax(0, 1fr) 260px;
+    }
+    .article-grid.no-toc {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

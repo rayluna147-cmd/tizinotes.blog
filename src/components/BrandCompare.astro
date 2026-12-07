@@ -116,6 +116,46 @@ const allPlatforms = Array.from(new Set(BRANDS.flatMap((b) => b.platforms)));
 </div>
 
 <style>
+  .brand-compare-widget {
+    color: var(--kfn-ink);
+  }
+
+  .brand-compare-widget :global(table.data-table) {
+    display: table;
+    margin: 0;
+    border-collapse: collapse;
+    color: var(--kfn-ink);
+  }
+
+  .brand-compare-widget :global(table.data-table th) {
+    background: rgba(34, 45, 54, 0.85);
+    color: var(--kfn-ink-muted);
+    border: none;
+    border-bottom: 1px solid var(--kfn-border);
+  }
+
+  .brand-compare-widget :global(table.data-table td) {
+    color: var(--kfn-ink);
+    border: none;
+    border-bottom: 1px solid var(--kfn-border);
+  }
+
+  .brand-compare-widget :global(a.btn-primary) {
+    color: #111820;
+    text-decoration: none;
+  }
+
+  .brand-compare-widget :global(a.detail-link) {
+    color: var(--kfn-signal);
+    text-decoration: none;
+  }
+
+  .brand-compare-widget :global(.promo-copy-btn code) {
+    background: transparent;
+    color: var(--kfn-signal);
+    padding: 0;
+  }
+
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
