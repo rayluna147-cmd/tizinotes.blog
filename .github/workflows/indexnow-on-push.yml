@@ -1,0 +1,30 @@
+name: Auto IndexNow Submit on Main Push
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site to generate sitemap
+        run: npm run build
+
+      - name: Wait 30s for Cloudflare Pages propagation then submit IndexNow
+        run: |
+          sleep 30
+          npm run indexnow

@@ -1,12 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const key = process.env.INDEXNOW_KEY;
-if (!key) {
-  console.error('❌ Missing INDEXNOW_KEY environment variable.');
-  console.error('Usage (PowerShell): $env:INDEXNOW_KEY="your-32-char-key"; npm run indexnow');
-  process.exit(1);
-}
+const DEFAULT_KEY = 'a7f4c92e81b34d6fa5c0e91b2d84f37c';
+const key = process.env.INDEXNOW_KEY || DEFAULT_KEY;
 
 const sitemapPath = path.resolve('dist/sitemap-0.xml');
 if (!fs.existsSync(sitemapPath)) {
