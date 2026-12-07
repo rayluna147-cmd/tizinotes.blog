@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const title = '梯子使用指南与操作教程（2026）：订阅导入、全平台入门｜TiziNotes';
+const description = '面向新手与进阶用户的梯子使用教程合集：订阅怎么导入、规则模式与全局模式区别、Windows/Mac/Android/iOS/Linux 全平台配置指南。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '使用指南', href: '/guides/' },
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">首页</a><span>/</span><span>使用指南</span></nav>
+      <span class="kfn-eyebrow">GUIDES // STEP-BY-STEP</span>
+      <h1 class="page-h1">梯子使用指南与入门教程</h1>
+      <p class="page-lead">从零掌握梯子订阅导入、客户端配置、多平台同步与日常分流技巧。</p>
+
+      <div class="card-grid">
+        {guides.map((entry) => (
+          <a href={`/guides/${entry.id}/`} class="list-card">
+            <span class="kfn-note-id">{entry.data.noteId} · {entry.data.updatedDate}</span>
+            <h2>{entry.data.title}</h2>
+            <p>{entry.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.85rem, 3.5vw, 2.6rem); font-weight: 800; }
+  .page-lead { margin: 0 0 2rem; color: var(--kfn-ink-muted); max-width: 64ch; }
+  .card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .list-card { padding: 1.35rem; border-radius: var(--radius-md); background: var(--kfn-bg-elevated); border: 1px solid var(--kfn-border); }
+  .list-card:hover { border-color: var(--kfn-signal-border); }
+  .list-card h2 { margin: 0.5rem 0; font-size: 1.12rem; }
+  .list-card p { margin: 0; font-size: 0.88rem; color: var(--kfn-ink-muted); }
+</style>

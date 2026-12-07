@@ -1,0 +1,88 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { IP_TYPES } from '../../data/ip';
+
+export function getStaticPaths() {
+  return IP_TYPES.map((ip) => ({
+    params: { slug: ip.slug },
+    props: { ip },
+  }));
+}
+
+const { ip } = Astro.props;
+const title = `${ip.keyword}是什么？ASN特征、风控差异与避坑指南｜TiziNotes`;
+const description = `${ip.name}深度科普：${ip.summary} 厘清原生IP、家宽IP、住宅IP与机房IP的真实区别。`;
+const headings = [
+  { depth: 2, slug: 'definition', text: '核心定义与 WHOIS / ASN 特征' },
+  ...ip.deepSections.map((s, idx) => ({ depth: 2, slug: `deep-${idx + 1}`, text: s.heading })),
+  { depth: 2, slug: 'use-cases', text: '典型适用场景与注意事项' },
+  { depth: 2, slug: 'compare', text: '四类 IP 完整对照表' },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1={`${ip.name}深度研究笔记`}
+  noteId={`TN-IP-${ip.slug.toUpperCase()}`}
+  categoryLabel="IP 类型研究"
+  directAnswer={`${ip.summary} 核心识别特征：${ip.whoisFeature}。`}
+  updatedDate="2026-12-07"
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: 'IP研究', href: '/ip/native/' },
+    { name: ip.shortName, href: `/ip/${ip.slug}/` },
+  ]}
+  relatedLinks={[
+    { label: 'AI工具网络访问与防风控指南', href: '/knowledge/ai-network-guide/' },
+    ...IP_TYPES.filter((x) => x.slug !== ip.slug).map((x) => ({
+      label: `${x.shortName}梯子详解`,
+      href: `/ip/${x.slug}/`,
+    })),
+  ]}
+>
+  <h2 id="definition">核心定义与 WHOIS / ASN 特征</h2>
+  <p>{ip.summary}</p>
+  <ul>
+    <li><strong>WHOIS / ASN 特征：</strong>{ip.whoisFeature}</li>
+    <li><strong>风控评分表现：</strong>{ip.riskProfile}</li>
+  </ul>
+
+  {ip.deepSections.map((sec, idx) => (
+    <>
+      <h2 id={`deep-${idx + 1}`}>{sec.heading}</h2>
+      {sec.body.map((p) => <p>{p}</p>)}
+    </>
+  ))}
+
+  <h2 id="use-cases">典型适用场景与注意事项</h2>
+  <h3>适用场景</h3>
+  <ul>
+    {ip.typicalUse.map((u) => <li>{u}</li>)}
+  </ul>
+  <h3>常见误区与避坑提示</h3>
+  <ul>
+    {ip.caveats.map((c) => <li>{c}</li>)}
+  </ul>
+
+  <h2 id="compare">四类 IP 完整对照表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>IP 类型</th>
+        <th>WHOIS / ASN 特征</th>
+        <th>风控特征</th>
+      </tr>
+    </thead>
+    <tbody>
+      {IP_TYPES.map((item) => (
+        <tr>
+          <td><a href={`/ip/${item.slug}/`}><strong>{item.shortName}</strong></a></td>
+          <td>{item.whoisFeature}</td>
+          <td>{item.riskProfile}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</ArticleLayout>

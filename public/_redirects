@@ -1,0 +1,3 @@
+# Cloudflare Pages 301 Redirect Rules
+# 当未来调整文章或专题路径时，在此追加 301 映射以防止死链
+/index.html / 301

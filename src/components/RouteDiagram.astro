@@ -1,0 +1,70 @@
+---
+// Original SVG Route Architecture Diagram for Kinetic Field Notes
+---
+
+<div class="route-diagram-card">
+  <div class="diagram-head">
+    <span class="kfn-note-id">SCHEMATIC // TN-ROUTE-TOPOLOGY</span>
+    <span class="kfn-badge kfn-badge--signal">原创线路原理图</span>
+  </div>
+  <svg viewBox="0 0 820 230" fill="none" role="img" aria-label="直连、BGP中转与IPLC/IEPL专线网络链路对比示意图">
+    <!-- Row 1: Direct -->
+    <text x="16" y="42" fill="#FF8066" font-size="12" font-family="monospace" font-weight="700">01 DIRECT 直连</text>
+    <rect x="160" y="22" width="105" height="32" rx="6" fill="#17202A" stroke="#475569"/>
+    <text x="212" y="42" text-anchor="middle" fill="#F2F0E8" font-size="11">本地设备</text>
+    <line x1="265" y1="38" x2="365" y2="38" stroke="#FF8066" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <rect x="365" y="22" width="150" height="32" rx="6" fill="#17202A" stroke="#FF8066" stroke-opacity="0.7"/>
+    <text x="440" y="42" text-anchor="middle" fill="#FF8066" font-size="11">运营商公网国际出口</text>
+    <line x1="515" y1="38" x2="635" y2="38" stroke="#FF8066" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <rect x="635" y="22" width="155" height="32" rx="6" fill="#17202A" stroke="#475569"/>
+    <text x="712" y="42" text-anchor="middle" fill="#F2F0E8" font-size="11">海外节点 → 目标服务</text>
+
+    <!-- Row 2: BGP Relay -->
+    <text x="16" y="116" fill="#F2F0E8" font-size="12" font-family="monospace" font-weight="700">02 BGP 中转</text>
+    <rect x="160" y="96" width="105" height="32" rx="6" fill="#17202A" stroke="#475569"/>
+    <text x="212" y="116" text-anchor="middle" fill="#F2F0E8" font-size="11">三网本地设备</text>
+    <line x1="265" y1="112" x2="335" y2="112" stroke="#C8F36B" stroke-width="1.6"/>
+    <rect x="335" y="96" width="125" height="32" rx="6" fill="#222D36" stroke="#C8F36B" stroke-opacity="0.6"/>
+    <text x="397" y="116" text-anchor="middle" fill="#C8F36B" font-size="11">国内BGP入口</text>
+    <line x1="460" y1="112" x2="520" y2="112" stroke="#C8F36B" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="520" y="96" width="90" height="32" rx="6" fill="#17202A" stroke="#64748B"/>
+    <text x="565" y="116" text-anchor="middle" fill="#A3B1BF" font-size="11">优化转发</text>
+    <line x1="610" y1="112" x2="635" y2="112" stroke="#C8F36B" stroke-width="1.6"/>
+    <rect x="635" y="96" width="155" height="32" rx="6" fill="#17202A" stroke="#475569"/>
+    <text x="712" y="116" text-anchor="middle" fill="#F2F0E8" font-size="11">海外落地 → 目标服务</text>
+
+    <!-- Row 3: IPLC / IEPL -->
+    <text x="16" y="190" fill="#C8F36B" font-size="12" font-family="monospace" font-weight="700">03 IPLC / IEPL</text>
+    <rect x="160" y="170" width="105" height="32" rx="6" fill="#17202A" stroke="#C8F36B"/>
+    <text x="212" y="190" text-anchor="middle" fill="#F2F0E8" font-size="11">本地设备</text>
+    <line x1="265" y1="186" x2="335" y2="186" stroke="#C8F36B" stroke-width="2"/>
+    <rect x="335" y="170" width="125" height="32" rx="6" fill="#222D36" stroke="#C8F36B"/>
+    <text x="397" y="190" text-anchor="middle" fill="#C8F36B" font-size="11">专线入口机房</text>
+    <line x1="460" y1="186" x2="500" y2="186" stroke="#C8F36B" stroke-width="2.2"/>
+    <rect x="500" y="170" width="115" height="32" rx="6" fill="rgba(200,243,107,0.14)" stroke="#C8F36B"/>
+    <text x="557" y="190" text-anchor="middle" fill="#C8F36B" font-size="11" font-weight="700">跨境内网专线</text>
+    <line x1="615" y1="186" x2="635" y2="186" stroke="#C8F36B" stroke-width="2.2"/>
+    <rect x="635" y="170" width="155" height="32" rx="6" fill="#17202A" stroke="#C8F36B"/>
+    <text x="712" y="190" text-anchor="middle" fill="#F2F0E8" font-size="11">海外落地 → 目标服务</text>
+  </svg>
+</div>
+
+<style>
+  .route-diagram-card {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(17, 24, 32, 0.9);
+    border: 1px solid var(--kfn-border-strong);
+    margin-bottom: 1.5rem;
+  }
+  .diagram-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.9rem;
+  }
+  .route-diagram-card svg {
+    width: 100%;
+    height: auto;
+  }
+</style>

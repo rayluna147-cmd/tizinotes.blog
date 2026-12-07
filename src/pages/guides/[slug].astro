@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={`${entry.data.title}｜TiziNotes`}
+  description={entry.data.description}
+  h1={entry.data.title}
+  noteId={entry.data.noteId}
+  categoryLabel="使用指南"
+  directAnswer={entry.data.directAnswer}
+  updatedDate={entry.data.updatedDate}
+  sources={entry.data.sources}
+  headings={headings}
+  schemaType={entry.data.schemaType}
+  relatedLinks={entry.data.relatedLinks}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '使用指南', href: '/guides/' },
+    { name: entry.data.title, href: `/guides/${entry.id}/` },
+  ]}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCompare from '../../components/BrandCompare.astro';
+import { SITE } from '../../data/site';
+
+const title = `梯子品牌研究笔记与透明数据库（${SITE.currentYear}）｜TiziNotes`;
+const description =
+  'TiziNotes 梯子品牌数据库，独立整理不同梯子品牌的官方套餐价格、月流量、线路类型、协议支持、客户端兼容性与核验更新时间。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '品牌笔记', href: '/brands/' },
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>品牌笔记</span>
+      </nav>
+      <span class="kfn-eyebrow">BRAND DATABASE // EXTENSIBLE</span>
+      <h1 class="page-h1">梯子品牌研究笔记数据库</h1>
+      <p class="page-lead">
+        本数据库采用独立数据结构管理，支持无限新增品牌档案。所有套餐价格与线路参数均须对应官方核验来源，商业推荐顺序与客观技术评估严格分离。
+      </p>
+
+      <BrandCompare />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+  }
+  .page-lead {
+    margin: 0 0 2rem;
+    color: var(--kfn-ink-muted);
+    max-width: 68ch;
+  }
+</style>

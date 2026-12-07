@@ -1,0 +1,161 @@
+keyword,keyword_group,search_intent,target_url,supporting_keywords,priority,competition,serp_observation,source,verified_search_volume,research_date,content_status
+2026梯子推荐,核心梯子推荐,commercial_investigation,/,梯子推荐;稳定梯子推荐;好用梯子推荐,P0,high,Bing/Google中文结果以年度推荐合集与对比表格为主，首页需直给选择标准与分类入口,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子推荐,核心梯子推荐,commercial_investigation,/,2026梯子推荐;梯子哪个好,P0,high,高竞争泛词，用户期望快速看到稳定性、价格区间与客户端适配,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子排行榜,核心梯子推荐,commercial_investigation,/ladder/ranking/,梯子排名;2026梯子排行榜,P0,high,用户关注透明对比维度而非单纯推广列表,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子排名,核心梯子推荐,commercial_investigation,/ladder/ranking/,梯子排行榜;梯子评测,P1,high,与梯子排行榜意图高度重合，归入同一专题页,TiziNotes SERP研究框架,unknown,2026-12-06,published
+稳定梯子推荐,核心梯子推荐,commercial_investigation,/ladder/stable/,稳定梯子;晚高峰稳定梯子,P0,high,用户核心痛点是晚高峰不掉线、低抖动与专线承载,TiziNotes SERP研究框架,unknown,2026-12-06,published
+稳定梯子,核心梯子推荐,commercial_investigation,/ladder/stable/,稳定梯子推荐;IPLC梯子;IEPL梯子,P0,high,偏向线路架构与晚高峰表现解析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+好用梯子推荐,核心梯子推荐,commercial_investigation,/ladder/selection-guide/,好用梯子怎么选;新手梯子推荐,P1,medium,用户偏向综合体验：客户端易用、节点覆盖全、售后清晰,TiziNotes SERP研究框架,unknown,2026-12-06,published
+便宜梯子推荐,核心梯子推荐,commercial_investigation,/ladder/cheap/,便宜梯子;低价梯子,P0,high,关注月付低预算、流量单价与直连/中转取舍,TiziNotes SERP研究框架,unknown,2026-12-06,published
+便宜梯子,核心梯子推荐,commercial_investigation,/ladder/cheap/,便宜梯子推荐;平价梯子,P1,high,归入便宜梯子专题，强调避坑与真实成本,TiziNotes SERP研究框架,unknown,2026-12-06,published
+性价比梯子,核心梯子推荐,commercial_investigation,/ladder/value/,性价比梯子推荐;中转梯子,P0,high,平衡晚高峰可用性与月付成本，BGP中转是核心讨论对象,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子评测,核心梯子推荐,commercial_investigation,/reviews/,梯子品牌评测;梯子实测方法,P1,medium,用户希望看到评测维度、数据来源与客观方法论,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子对比,核心梯子推荐,commercial_investigation,/ladder/compare/,梯子品牌对比;梯子套餐对比,P0,medium,交互式对比表与多维度筛选是最佳承接形式,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子哪个好,核心梯子推荐,commercial_investigation,/ladder/selection-guide/,梯子怎么选;好用梯子推荐,P1,high,新手决策词，适合决策树与场景对照,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子怎么选,核心梯子推荐,informational,/ladder/selection-guide/,梯子选择指南;梯子挑选标准,P0,medium,AEO高频问答词，需开头直给4步筛选法,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子套餐,核心梯子推荐,commercial_investigation,/ladder/price/,梯子价格;梯子月付套餐,P1,medium,关注按月重置、一次性流量包、设备数限制与倍率,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子价格,核心梯子推荐,commercial_investigation,/ladder/price/,梯子套餐;便宜梯子,P1,medium,需要清晰拆解直连/中转/专线三档价格区间与成本结构,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子选择指南,核心梯子推荐,informational,/ladder/selection-guide/,梯子怎么选;2026梯子推荐,P0,medium,支柱指南页核心词,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子品牌,品牌研究,navigational,/brands/,梯子品牌大全;梯子品牌笔记,P1,medium,品牌数据库总览页承接,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子品牌对比,品牌研究,commercial_investigation,/ladder/compare/,梯子对比;品牌套餐对比,P1,medium,归入对比工具页,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子新手入门,使用指南,informational,/guides/,梯子怎么用;新手梯子教程,P1,medium,面向零基础用户解释订阅、客户端与分流,TiziNotes SERP研究框架,unknown,2026-12-06,published
+月付梯子推荐,核心梯子推荐,commercial_investigation,/ladder/price/,梯子月付;短期梯子,P2,medium,强调降低跑路风险与按月试用策略,TiziNotes SERP研究框架,unknown,2026-12-06,published
+不限速梯子,核心梯子推荐,commercial_investigation,/ladder/stable/,高速梯子;低延迟梯子,P2,medium,需客观解释带宽上限与晚高峰实际吞吐,TiziNotes SERP研究框架,unknown,2026-12-06,published
+低延迟梯子,核心梯子推荐,commercial_investigation,/ladder/stable/,IPLC梯子;IEPL梯子,P2,medium,侧重物理链路与香港/日本/新加坡节点延迟规律,TiziNotes SERP研究框架,unknown,2026-12-06,published
+高速梯子推荐,核心梯子推荐,commercial_investigation,/ladder/ranking/,2026梯子推荐;稳定梯子,P2,high,归入排行榜与稳定专题,TiziNotes SERP研究框架,unknown,2026-12-06,published
+外贸梯子推荐,场景梯子,commercial_investigation,/ladder/stable/,办公梯子;静态IP梯子,P2,medium,强调稳定登录环境与固定出口IP,TiziNotes SERP研究框架,unknown,2026-12-06,published
+中转梯子,线路研究,informational,/routes/relay/,中转线路;国内中转梯子,P0,medium,解释国内入口转发机制与直连的差异,TiziNotes SERP研究框架,unknown,2026-12-06,published
+BGP梯子,线路研究,informational,/routes/bgp/,BGP中转;BGP多线入口,P0,medium,解析多线BGP智能选路对电信联通移动的意义,TiziNotes SERP研究框架,unknown,2026-12-06,published
+直连梯子,线路研究,informational,/routes/direct/,直连线路;公网直连梯子,P0,medium,分析直连成本优势与晚高峰公网拥塞风险,TiziNotes SERP研究框架,unknown,2026-12-06,published
+IPLC梯子,线路研究,informational,/routes/iplc/,IPLC专线;国际私有专线,P0,medium,技术科普IPLC物理专线原理与费用结构,TiziNotes SERP研究框架,unknown,2026-12-06,published
+IEPL梯子,线路研究,informational,/routes/iepl/,IEPL专线;以太网专线,P0,medium,对比IEPL与IPLC的二层以太网差异与晚高峰稳定性,TiziNotes SERP研究框架,unknown,2026-12-06,published
+专线梯子,线路研究,commercial_investigation,/routes/iplc/,IPLC梯子;IEPL梯子,P1,high,归入IPLC/IEPL专线专题并关联稳定梯子,TiziNotes SERP研究框架,unknown,2026-12-06,published
+三网优化梯子,线路研究,informational,/routes/bgp/,CN2 GIA;9929;CMI,P1,medium,解析电信CN2 GIA、联通AS9929、移动CMI三网回程优化,TiziNotes SERP研究框架,unknown,2026-12-06,published
+晚高峰稳定梯子,线路研究,commercial_investigation,/ladder/stable/,晚高峰不卡梯子;专线梯子,P1,medium,分析20:00-23:30国际出口拥塞成因与解决方案,TiziNotes SERP研究框架,unknown,2026-12-06,published
+线路类型区别,线路研究,informational,/routes/relay/,直连中转专线区别;IPLC与IEPL区别,P1,low,对比表格+SVG架构图是最佳展现形式,TiziNotes SERP研究框架,unknown,2026-12-06,published
+线路选择指南,线路研究,informational,/routes/bgp/,梯子线路怎么选;线路对比,P1,low,按预算与运营商给出选路建议,TiziNotes SERP研究框架,unknown,2026-12-06,published
+IPLC和IEPL区别,线路研究,informational,/routes/iepl/,IEPL梯子;IPLC梯子,P1,low,高频技术对比词，适合GEO直接回答,TiziNotes SERP研究框架,unknown,2026-12-06,published
+中转和直连区别,线路研究,informational,/routes/relay/,中转梯子;直连梯子,P1,low,清晰拆解跳数、丢包率与价格差异,TiziNotes SERP研究框架,unknown,2026-12-06,published
+电信梯子推荐,线路研究,informational,/routes/bgp/,三网优化梯子;CN2 GIA,P2,medium,电信163骨干网晚高峰拥塞特点分析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+移动梯子推荐,线路研究,informational,/routes/bgp/,三网优化梯子;CMI线路,P2,medium,移动出口特性与香港/新加坡方向优势,TiziNotes SERP研究框架,unknown,2026-12-06,published
+联通梯子推荐,线路研究,informational,/routes/bgp/,三网优化梯子;AS9929,P2,medium,联通4837与9929线路特点解析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+香港节点梯子,线路研究,informational,/routes/iplc/,低延迟梯子;香港专线,P2,medium,珠三角与全国访问香港节点延迟规律,TiziNotes SERP研究框架,unknown,2026-12-06,published
+日本节点梯子,线路研究,informational,/routes/bgp/,日本线路;AI梯子,P2,medium,日本节点在AI工具与流媒体中的常见角色,TiziNotes SERP研究框架,unknown,2026-12-06,published
+新加坡节点梯子,线路研究,informational,/routes/bgp/,新加坡线路;东南亚节点,P2,low,适合移动用户与东南亚业务,TiziNotes SERP研究框架,unknown,2026-12-06,published
+美国节点梯子,线路研究,informational,/routes/direct/,美国原生IP;ChatGPT梯子,P2,medium,美国节点延迟特点与AI/流媒体适配,TiziNotes SERP研究框架,unknown,2026-12-06,published
+台湾节点梯子,线路研究,informational,/routes/bgp/,台湾原生IP;流媒体梯子,P2,low,繁体中文内容与地区流媒体常见节点,TiziNotes SERP研究框架,unknown,2026-12-06,published
+CN2 GIA梯子,线路研究,informational,/routes/direct/,三网优化梯子;优质直连,P2,medium,电信高质量直连线路科普,TiziNotes SERP研究框架,unknown,2026-12-06,published
+深港IPLC,线路研究,informational,/routes/iplc/,IPLC梯子;广港IEPL,P2,low,深圳-香港低延迟跨境专线说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+沪日IPLC,线路研究,informational,/routes/iplc/,IPLC梯子;日本专线,P2,low,上海-东京方向专线说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+跨境专线是什么,线路研究,informational,/routes/iplc/,IPLC梯子;IEPL梯子,P2,low,基础网络科普词,TiziNotes SERP研究框架,unknown,2026-12-06,published
+原生IP梯子,IP研究,informational,/ip/native/,原生IP;Native IP,P0,medium,解释RIR注册地与物理机房一致的概念,TiziNotes SERP研究框架,unknown,2026-12-06,published
+家宽IP梯子,IP研究,informational,/ip/home/,家宽IP;家庭宽带IP,P0,medium,解析ISP民用宽带IP特征与风控优势,TiziNotes SERP研究框架,unknown,2026-12-06,published
+住宅IP梯子,IP研究,informational,/ip/residential/,住宅IP;静态住宅IP,P0,medium,对比动态住宅与静态住宅IP及纯净度概念,TiziNotes SERP研究框架,unknown,2026-12-06,published
+静态IP梯子,IP研究,informational,/ip/static/,固定IP梯子;独享静态IP,P0,medium,面向固定登录环境与白名单需求,TiziNotes SERP研究框架,unknown,2026-12-06,published
+原生IP与住宅IP区别,IP研究,informational,/ip/native/,原生IP;住宅IP;机房IP,P1,low,高频误区澄清：原生IP不等于住宅IP,TiziNotes SERP研究框架,unknown,2026-12-06,published
+家宽IP与机房IP区别,IP研究,informational,/ip/home/,家宽IP;IDC机房IP,P1,low,从ASN类型与风控评分角度拆解,TiziNotes SERP研究框架,unknown,2026-12-06,published
+什么是原生IP,IP研究,informational,/ip/native/,原生IP梯子;广播IP,P1,low,AEO直接回答型词条,TiziNotes SERP研究框架,unknown,2026-12-06,published
+什么是广播IP,IP研究,informational,/ip/native/,原生IP与广播IP区别,P2,low,归入原生IP专题解释,TiziNotes SERP研究框架,unknown,2026-12-06,published
+IP纯净度怎么查,IP研究,informational,/ip/residential/,IP风控检测;住宅IP,P2,low,介绍ASN与IP类型查询思路,TiziNotes SERP研究框架,unknown,2026-12-06,published
+独享IP梯子,IP研究,commercial_investigation,/ip/static/,静态IP梯子;独立IP,P2,medium,解释共享节点与独享静态IP的差异,TiziNotes SERP研究框架,unknown,2026-12-06,published
+双ISP住宅IP,IP研究,informational,/ip/residential/,住宅IP梯子;家宽IP,P2,low,解释IP情报库双ISP标签含义,TiziNotes SERP研究框架,unknown,2026-12-06,published
+流媒体原生IP,IP研究,informational,/ip/native/,Netflix梯子;原生IP梯子,P2,medium,说明流媒体地区识别与IP归属关系,TiziNotes SERP研究框架,unknown,2026-12-06,published
+AI风控与IP类型,IP研究,informational,/ip/home/,ChatGPT梯子;家宽IP,P2,low,分析机房IP高并发共享导致的验证弹窗,TiziNotes SERP研究框架,unknown,2026-12-06,published
+静态住宅IP是什么,IP研究,informational,/ip/static/,静态IP梯子;住宅IP梯子,P2,low,归入静态IP与住宅IP交叉科普,TiziNotes SERP研究框架,unknown,2026-12-06,published
+SS梯子,协议百科,informational,/protocol/ss/,Shadowsocks梯子;SS协议,P0,medium,介绍SS AEAD与SS-2022在专线梯子中的应用,TiziNotes SERP研究框架,unknown,2026-12-06,published
+SSR梯子,协议百科,informational,/protocol/ssr/,ShadowsocksR;SSR协议,P1,low,说明SSR历史背景与当前逐步淘汰现状,TiziNotes SERP研究框架,unknown,2026-12-06,published
+V2Ray梯子,协议百科,informational,/protocol/v2ray/,VMess;VLESS;Xray,P0,medium,系统讲解VMess与VLESS Reality架构,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Trojan梯子,协议百科,informational,/protocol/trojan/,Trojan协议;TLS伪装,P0,medium,解析Trojan复用标准TLS的伪装机制,TiziNotes SERP研究框架,unknown,2026-12-06,published
+sing-box梯子,协议百科,informational,/protocol/sing-box/,sing-box内核;Hysteria2,P0,medium,介绍新一代通用代理核心与JSON配置体系,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Shadowsocks梯子,协议百科,informational,/protocol/ss/,SS梯子;AEAD加密,P1,medium,与SS梯子合并承接,TiziNotes SERP研究框架,unknown,2026-12-06,published
+代理协议区别,协议百科,informational,/protocol/compare/,SS与V2Ray区别;协议对比,P0,medium,全协议横向参数对照表,TiziNotes SERP研究框架,unknown,2026-12-06,published
+SS与SSR区别,协议百科,informational,/protocol/compare/,SS协议;SSR协议,P1,low,对比加密方式、维护状态与客户端兼容性,TiziNotes SERP研究框架,unknown,2026-12-06,published
+V2Ray与Trojan区别,协议百科,informational,/protocol/compare/,V2Ray协议;Trojan协议,P1,low,对比性能开销、时间同步要求与TLS伪装,TiziNotes SERP研究框架,unknown,2026-12-06,published
+VLESS Reality是什么,协议百科,informational,/protocol/v2ray/,V2Ray梯子;XTLS Reality,P1,medium,现代直连抗干扰核心技术科普,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Hysteria2协议,协议百科,informational,/protocol/sing-box/,sing-box梯子;QUIC代理,P1,medium,基于QUIC的弱网高吞吐协议科普,TiziNotes SERP研究框架,unknown,2026-12-06,published
+VMess和VLESS区别,协议百科,informational,/protocol/v2ray/,V2Ray梯子;VMess,P1,low,对比加密层开销与时间依赖性,TiziNotes SERP研究框架,unknown,2026-12-06,published
+SS-2022协议,协议百科,informational,/protocol/ss/,Shadowsocks梯子;blake3,P2,low,现代Shadowsocks加密规范说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+TUIC协议,协议百科,informational,/protocol/sing-box/,sing-box梯子;UDP代理,P2,low,新一代QUIC传输协议简介,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Trojan和SS哪个快,协议百科,informational,/protocol/compare/,代理协议区别;Trojan梯子,P2,low,结合专线与直连场景客观分析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子协议怎么选,协议百科,informational,/protocol/compare/,代理协议区别,P2,low,按客户端与线路类型给出选择建议,TiziNotes SERP研究框架,unknown,2026-12-06,published
+WebSocket TLS代理,协议百科,informational,/protocol/v2ray/,V2Ray梯子;WS+TLS,P2,low,传输层伪装方式解析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+WireGuard代理,协议百科,informational,/protocol/compare/,VPN与代理区别,P2,low,说明三层VPN与代理协议的差异,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash梯子,客户端实验室,informational,/clients/clash/,Clash客户端;Clash订阅,P0,high,Clash生态总览与Mihomo迁移说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash Verge梯子,客户端实验室,informational,/clients/clash-verge/,Clash Verge Rev;Clash Verge教程,P0,high,当前桌面端主力客户端完整教程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash Meta梯子,客户端实验室,informational,/clients/clash-meta/,Mihomo梯子;Clash Meta内核,P0,medium,Mihomo内核特性与新协议支持说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash for Windows梯子,客户端实验室,informational,/clients/clash-for-windows/,CFW停更;Clash Verge迁移,P1,medium,历史指南与安全迁移方案,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Mihomo梯子,客户端实验室,informational,/clients/clash-meta/,Clash Meta梯子;Mihomo内核,P1,medium,与Clash Meta同义归并,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Shadowrocket梯子,客户端实验室,informational,/clients/shadowrocket/,小火箭梯子;Shadowrocket教程,P0,high,iOS小火箭完整配置与订阅导入教程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+小火箭梯子,客户端实验室,informational,/clients/shadowrocket/,Shadowrocket梯子;小火箭怎么添加订阅,P0,high,中文最高频iOS客户端词，与Shadowrocket合页,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Quantumult X梯子,客户端实验室,informational,/clients/quantumult-x/,圈X教程;Quantumult X配置,P1,medium,面向进阶iOS用户的分流与重写指南,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Stash梯子,客户端实验室,informational,/clients/stash/,Stash iOS;Clash iOS客户端,P1,medium,iOS端Clash规则兼容客户端详解,TiziNotes SERP研究框架,unknown,2026-12-06,published
+V2RayN梯子,客户端实验室,informational,/clients/v2rayn/,V2RayN教程;V2RayN配置,P0,high,Windows多内核客户端完整配置教程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+v2rayNG梯子,客户端实验室,informational,/clients/v2rayng/,v2rayNG教程;安卓梯子客户端,P0,high,Android经典开源客户端使用教程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+sing-box客户端,客户端实验室,informational,/clients/sing-box/,sing-box教程;SFI;SFA,P1,medium,全平台官方客户端配置结构解析,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash Verge怎么导入梯子订阅,客户端实验室,informational,/clients/clash-verge/,梯子订阅怎么导入;Clash Verge教程,P0,medium,步骤式HowTo长尾词,TiziNotes SERP研究框架,unknown,2026-12-06,published
+小火箭怎么添加订阅,客户端实验室,informational,/clients/shadowrocket/,Shadowrocket订阅;小火箭教程,P0,medium,iOS高频操作问答,TiziNotes SERP研究框架,unknown,2026-12-06,published
+V2RayN怎么配置,客户端实验室,informational,/clients/v2rayn/,V2RayN梯子;V2RayN路由,P1,medium,覆盖订阅导入、内核切换与TUN模式,TiziNotes SERP研究框架,unknown,2026-12-06,published
+v2rayNG怎么使用,客户端实验室,informational,/clients/v2rayng/,v2rayNG梯子;安卓梯子,P1,medium,覆盖订阅更新、分应用代理与延迟测试,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash分流规则怎么写,客户端实验室,informational,/clients/clash/,Rule-Provider;规则模式,P2,low,进阶规则分流知识,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash订阅转换,客户端实验室,informational,/clients/clash/,订阅格式转换;YAML订阅,P2,medium,解释订阅链接格式差异与安全注意事项,TiziNotes SERP研究框架,unknown,2026-12-06,published
+小火箭和圈X区别,客户端实验室,informational,/clients/quantumult-x/,Shadowrocket;Quantumult X,P2,low,对比上手难度、价格与进阶功能,TiziNotes SERP研究框架,unknown,2026-12-06,published
+小火箭和Stash对比,客户端实验室,informational,/clients/stash/,Shadowrocket;Stash,P2,low,对比Clash规则兼容性,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash Verge和V2RayN哪个好,客户端实验室,informational,/clients/clash-verge/,Windows梯子客户端,P2,low,对比规则体系与多内核灵活度,TiziNotes SERP研究框架,unknown,2026-12-06,published
+免费梯子客户端推荐,客户端实验室,informational,/clients/,开源代理客户端,P2,medium,汇总开源免费客户端清单,TiziNotes SERP研究框架,unknown,2026-12-06,published
+开源梯子软件,客户端实验室,informational,/clients/,Clash Verge;V2RayN;v2rayNG;sing-box,P2,low,强调开源审计与官方渠道下载安全,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Clash Verge Rev安装,客户端实验室,informational,/clients/clash-verge/,Clash Verge梯子,P2,medium,桌面端安装与服务模式启用说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Windows梯子,系统指南,informational,/platform/windows/,Windows梯子客户端;电脑梯子,P0,high,Windows端客户端选型与系统代理/TUN配置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Windows梯子客户端,系统指南,informational,/platform/windows/,Clash Verge;V2RayN,P0,medium,汇总Windows主流开源客户端,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Mac梯子,系统指南,informational,/platform/mac/,Mac梯子客户端;macOS梯子,P0,high,覆盖Apple Silicon与Intel Mac客户端选型,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Mac梯子客户端,系统指南,informational,/platform/mac/,Clash Verge;Stash;sing-box,P0,medium,macOS系统代理与增强模式说明,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Android梯子,系统指南,informational,/platform/android/,安卓梯子;v2rayNG;Clash Meta Android,P0,high,Android端客户端选型与省电/保活设置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+安卓梯子,系统指南,informational,/platform/android/,Android梯子;安卓梯子客户端,P0,high,与Android梯子合页承接,TiziNotes SERP研究框架,unknown,2026-12-06,published
+iOS梯子,系统指南,informational,/platform/ios/,iPhone梯子;小火箭;Stash,P0,high,iOS端App Store下载说明与客户端对比,TiziNotes SERP研究框架,unknown,2026-12-06,published
+iPhone梯子,系统指南,informational,/platform/ios/,iOS梯子;Shadowrocket梯子,P0,high,与iOS梯子合页承接,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Linux梯子,系统指南,informational,/platform/linux/,Linux梯子客户端;终端代理,P0,medium,覆盖桌面GUI、命令行与终端环境变量代理,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Linux梯子客户端,系统指南,informational,/platform/linux/,Clash Verge;sing-box;Mihomo,P1,low,Linux下systemd与TUN配置要点,TiziNotes SERP研究框架,unknown,2026-12-06,published
+电脑梯子推荐,系统指南,commercial_investigation,/platform/windows/,Windows梯子;Mac梯子,P1,high,引导至桌面端选型与核心梯子推荐,TiziNotes SERP研究框架,unknown,2026-12-06,published
+手机梯子推荐,系统指南,commercial_investigation,/platform/ios/,iOS梯子;Android梯子,P1,high,区分iOS与Android生态差异,TiziNotes SERP研究框架,unknown,2026-12-06,published
+iPad梯子怎么用,系统指南,informational,/platform/ios/,iOS梯子;小火箭,P2,low,与iOS指南共享配置流程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+终端怎么走梯子代理,系统指南,informational,/platform/linux/,HTTP_PROXY;TUN模式,P2,low,面向开发者的CLI代理配置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+多设备共用梯子,系统指南,informational,/ladder/price/,设备数限制;多端同步,P2,low,解释套餐同时在线设备数与IP限制规则,TiziNotes SERP研究框架,unknown,2026-12-06,published
+ChatGPT梯子,AI与流媒体,informational,/knowledge/ai-network-guide/,ChatGPT网络要求;AI工具网络访问,P0,high,解析OpenAI地区限制、IP风控与分流规则,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Claude梯子,AI与流媒体,informational,/knowledge/ai-network-guide/,Claude网络访问;原生IP梯子,P0,high,分析Anthropic对节点地区与IP纯净度的敏感特征,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Gemini梯子,AI与流媒体,informational,/knowledge/ai-network-guide/,Gemini地区支持;AI客户端连接问题,P0,medium,说明Google Gemini支持地区与分流配置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Netflix梯子,AI与流媒体,informational,/knowledge/streaming-network-guide/,流媒体网络知识;原生IP梯子,P0,high,解释Netflix自制剧与非自制剧的地区版权识别机制,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Disney+梯子,AI与流媒体,informational,/knowledge/streaming-network-guide/,流媒体网络知识;香港/新加坡/美国节点,P1,medium,说明Disney+地区库与DNS解析要点,TiziNotes SERP研究框架,unknown,2026-12-06,published
+AI工具网络访问,AI与流媒体,informational,/knowledge/ai-network-guide/,ChatGPT梯子;Claude梯子;Gemini梯子,P1,medium,系统性AI开发与网页端网络配置指南,TiziNotes SERP研究框架,unknown,2026-12-06,published
+AI客户端连接问题,AI与流媒体,informational,/knowledge/ai-network-guide/,TUN模式;终端代理;API超时,P1,low,解决IDE插件、CLI与桌面AI应用不走系统代理的问题,TiziNotes SERP研究框架,unknown,2026-12-06,published
+流媒体网络知识,AI与流媒体,informational,/knowledge/streaming-network-guide/,Netflix梯子;Disney+梯子;DNS解锁,P1,low,科普流媒体CDN调度、DNS分流与4K带宽要求,TiziNotes SERP研究框架,unknown,2026-12-06,published
+ChatGPT提示地区不可用,AI与流媒体,informational,/knowledge/ai-network-guide/,ChatGPT梯子;香港节点限制,P1,medium,常见报错排查：避开不支持地区并清理缓存,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Claude账号风控网络原因,AI与流媒体,informational,/knowledge/ai-network-guide/,Claude梯子;静态IP梯子,P2,low,解释频繁切换国家IP触发风控的机制,TiziNotes SERP研究框架,unknown,2026-12-06,published
+YouTube 4K卡顿怎么办,AI与流媒体,informational,/knowledge/streaming-network-guide/,晚高峰速度慢;节点带宽,P2,low,排查单线程吞吐与QUIC/UDP策略,TiziNotes SERP研究框架,unknown,2026-12-06,published
+GitHub克隆慢怎么用梯子,AI与流媒体,informational,/knowledge/tun-vs-system-proxy/,TUN模式;Git代理,P2,low,开发者高频场景：TUN模式与Git proxy配置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Cursor/IDE不走梯子怎么办,AI与流媒体,informational,/knowledge/tun-vs-system-proxy/,TUN模式;AI客户端连接问题,P2,low,解释部分Electron/CLI工具忽略系统代理的原因,TiziNotes SERP研究框架,unknown,2026-12-06,published
+流媒体4K需要多少带宽,AI与流媒体,informational,/knowledge/streaming-network-guide/,流媒体网络知识,P2,low,客观说明25-50Mbps稳定单线程带宽参考,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子订阅怎么导入,使用与排查,informational,/guides/subscription-import/,Clash订阅导入;小火箭订阅导入,P0,medium,覆盖桌面端与移动端通用导入流程,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子节点连接失败怎么办,使用与排查,informational,/troubleshooting/,梯子节点超时;无法上网排查,P0,medium,6步结构化故障排查清单,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子节点超时,使用与排查,informational,/troubleshooting/,梯子节点连接失败;时间同步,P0,medium,排查订阅过期、系统时间偏差与防火墙拦截,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子延迟高怎么办,使用与排查,informational,/knowledge/latency-and-packet-loss/,节点延迟与丢包;晚高峰速度慢,P0,medium,区分TCP延迟、真连接延迟与路由绕路,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子晚高峰速度慢,使用与排查,informational,/knowledge/latency-and-packet-loss/,晚高峰稳定梯子;公网拥塞,P0,medium,分析直连/中转在晚高峰的丢包与限速成因,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子流量倍率,使用与排查,informational,/knowledge/traffic-and-multiplier/,梯子流量计算;2x倍率什么意思,P0,low,解释0.5x/1x/2x/5x流量倍率计费规则,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子套餐怎么选,使用与排查,informational,/ladder/price/,梯子套餐;月流量估算,P1,medium,按网页/开发/视频场景估算月流量需求,TiziNotes SERP研究框架,unknown,2026-12-06,published
+TUN模式是什么,使用与排查,informational,/knowledge/tun-vs-system-proxy/,系统代理是什么;虚拟网卡,P0,low,深度对比TUN模式与系统代理的工作层级,TiziNotes SERP研究框架,unknown,2026-12-06,published
+系统代理是什么,使用与排查,informational,/knowledge/tun-vs-system-proxy/,TUN模式是什么;HTTP/SOCKS5代理,P0,low,解释浏览器与应用如何读取系统代理设置,TiziNotes SERP研究框架,unknown,2026-12-06,published
+订阅无法更新怎么办,使用与排查,informational,/troubleshooting/,订阅拉取失败;代理更新订阅,P0,medium,常见原因：订阅域名被干扰、需开启代理更新或重置链接,TiziNotes SERP研究框架,unknown,2026-12-06,published
+DNS污染与泄漏是什么,使用与排查,informational,/knowledge/dns-guide/,DNS问题;Fake-IP;DoH,P1,low,解释Fake-IP与Redir-Host及DNS分流原理,TiziNotes SERP研究框架,unknown,2026-12-06,published
+Fake-IP模式是什么,使用与排查,informational,/knowledge/dns-guide/,DNS问题;Clash DNS,P1,low,解释Fake-IP降低解析延迟与避免DNS泄漏的机制,TiziNotes SERP研究框架,unknown,2026-12-06,published
+规则模式和全局模式区别,使用与排查,informational,/guides/subscription-import/,分流规则;直连模式,P1,low,说明日常推荐规则模式的原因,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子开启后国内网站变慢,使用与排查,informational,/troubleshooting/,规则模式;DNS分流,P1,low,检查是否误开全局模式或国内域名未走直连,TiziNotes SERP研究框架,unknown,2026-12-06,published
+关闭梯子后无法上网怎么办,使用与排查,informational,/troubleshooting/,系统代理残留;网络重置,P1,medium,异常退出导致系统代理未清除的快速修复方法,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子延迟测试准不准,使用与排查,informational,/knowledge/latency-and-packet-loss/,URL-Test;TCP Ping,P2,low,对比ICMP Ping、TCP握手与HTTP真连接测试,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子流量消耗太快怎么办,使用与排查,informational,/knowledge/traffic-and-multiplier/,梯子流量倍率;后台同步,P2,low,排查云盘同步、高倍率节点与系统更新走代理,TiziNotes SERP研究框架,unknown,2026-12-06,published
+订阅链接泄露了怎么办,使用与排查,informational,/faq/,重置订阅链接;账号安全,P2,low,第一时间在服务商后台重置订阅Token,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子和VPN有什么区别,使用与排查,informational,/faq/,代理协议;分流能力,P1,medium,从协议层、分流粒度与客户端生态客观对比,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子UDP转发有什么用,使用与排查,informational,/knowledge/latency-and-packet-loss/,FullCone;语音通话;游戏,P2,low,说明UDP在语音、视频与部分游戏中的作用,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子客户端报错时间不同步,使用与排查,informational,/troubleshooting/,VMess时间同步;NTP校准,P2,low,Windows/Mac系统自动校时修复步骤,TiziNotes SERP研究框架,unknown,2026-12-06,published
+浏览器插件和客户端冲突,使用与排查,informational,/troubleshooting/,SwitchyOmega;系统代理,P2,low,排查多代理扩展互相覆盖端口的问题,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子订阅格式有哪些,使用与排查,informational,/guides/subscription-import/,Clash YAML;Base64;sing-box JSON,P2,low,对照常见订阅格式与对应客户端,TiziNotes SERP研究框架,unknown,2026-12-06,published
+什么是落地节点,使用与排查,informational,/routes/relay/,中转入口;落地机,P2,low,解释中转架构中入口机与落地机的分工,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子常见问题汇总,使用与排查,informational,/faq/,梯子FAQ;新手问答,P1,low,集中解答订阅、套餐、设备与排查高频问题,TiziNotes SERP研究框架,unknown,2026-12-06,published
+梯子评测标准是什么,研究方法,informational,/research/,品牌评测方法;研究方法,P2,low,公开TiziNotes的核验流程、来源标注与商业披露,TiziNotes SERP研究框架,unknown,2026-12-06,published

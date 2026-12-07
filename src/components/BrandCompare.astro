@@ -1,0 +1,343 @@
+---
+import { BRANDS } from '../data/brands';
+
+const allRoutes = Array.from(new Set(BRANDS.flatMap((b) => b.routes)));
+const allProtocols = Array.from(new Set(BRANDS.flatMap((b) => b.protocols)));
+const allPlatforms = Array.from(new Set(BRANDS.flatMap((b) => b.platforms)));
+---
+
+<div class="brand-compare-widget" data-brand-compare>
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="bcRoute">线路类型</label>
+      <select id="bcRoute" data-filter="route">
+        <option value="all">全部线路</option>
+        {allRoutes.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bcProtocol">协议支持</label>
+      <select id="bcProtocol" data-filter="protocol">
+        <option value="all">全部协议</option>
+        {allProtocols.map((p) => <option value={p}>{p}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="bcPlatform">客户端兼容</label>
+      <select id="bcPlatform" data-filter="platform">
+        <option value="all">全部客户端</option>
+        {allPlatforms.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+
+    <div class="filter-status">
+      <span id="bcCount">当前显示 {BRANDS.length} 个核验品牌</span>
+      <button type="button" class="reset-btn" id="bcReset">重置筛选</button>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>排名 / 品牌</th>
+          <th>核心亮点与首推套餐</th>
+          <th>折前起步价 / 流量</th>
+          <th>专属优惠码</th>
+          <th>线路 / 协议</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="bcBody">
+        {BRANDS.map((brand) => (
+          <tr
+            data-routes={brand.routes.join('|')}
+            data-protocols={brand.protocols.join('|')}
+            data-platforms={brand.platforms.join('|')}
+          >
+            <td>
+              <div class="rank-cell">
+                <span class={`rank-pill ${brand.rank <= 2 ? 'rank-top' : ''}`}>#{brand.rank}</span>
+                <div>
+                  <strong class="brand-name">{brand.brandName}</strong>
+                  <div class="muted-small">更新：{brand.lastUpdated}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="brand-pos">{brand.featuredPickNote || brand.positioning}</div>
+              <div class="muted-small">{brand.positioning}</div>
+            </td>
+            <td>
+              <div><strong>{brand.monthlyPrice}</strong></div>
+              {brand.annualPrice.includes('元/年') && (
+                <div class="annual-highlight">{brand.annualPrice}</div>
+              )}
+              <div class="muted-small">{brand.traffic}</div>
+            </td>
+            <td>
+              <button type="button" class="promo-copy-btn" data-copy={brand.promoCode} title="点击复制优惠码">
+                <code>{brand.promoCode}</code>
+                <span class="copy-hint">复制</span>
+              </button>
+            </td>
+            <td>
+              <div class="tag-wrap">
+                {brand.routes.map((r) => <span class="kfn-badge">{r}</span>)}
+              </div>
+              <div class="muted-small">{brand.protocols.join(' / ')}</div>
+            </td>
+            <td>
+              <div class="action-col">
+                {brand.affiliateUrl && (
+                  <a
+                    href={brand.affiliateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="btn btn-primary btn-xs"
+                  >
+                    直达官网 ↗
+                  </a>
+                )}
+                <a href={`/brands/${brand.slug}/`} class="detail-link">深度测评 →</a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="transparency-note">
+    透明披露：以上 6 家品牌按 TiziNotes 2026 综合性价比与套餐完整度排序（1.光年梯 → 2.极连云 → 3.快狸 → 4.速界 → 5.边缘节点 → 6.可信云）。所有价格均为折前官方核验报价，结账时输入对应优惠码可享折扣；部分直达链接含推广返佣，用于维持站点运营，不影响客观评测与风险提示。
+  </p>
+</div>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+  }
+
+  .filter-group {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 155px;
+  }
+
+  .filter-group label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--kfn-ink-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .filter-group select {
+    padding: 0.48rem 0.75rem;
+    border-radius: var(--radius-xs);
+    background: var(--kfn-surface);
+    border: 1px solid var(--kfn-border-strong);
+    font-size: 0.86rem;
+    color: var(--kfn-ink);
+  }
+
+  .filter-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--kfn-ink-muted);
+  }
+
+  .reset-btn {
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--kfn-border-strong);
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.76rem;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--kfn-signal);
+    color: var(--kfn-signal);
+  }
+
+  .rank-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--kfn-surface);
+    border: 1px solid var(--kfn-border-strong);
+    color: var(--kfn-ink);
+    flex-shrink: 0;
+  }
+
+  .rank-top {
+    background: var(--kfn-signal);
+    border-color: var(--kfn-signal);
+    color: #111820;
+  }
+
+  .brand-name {
+    display: block;
+    color: var(--kfn-ink);
+    font-size: 0.96rem;
+  }
+
+  .brand-pos {
+    font-size: 0.84rem;
+    color: var(--kfn-ink);
+    max-width: 32ch;
+    font-weight: 500;
+  }
+
+  .annual-highlight {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--kfn-signal);
+  }
+
+  .muted-small {
+    margin-top: 0.2rem;
+    font-size: 0.76rem;
+    color: var(--kfn-ink-subtle);
+  }
+
+  .promo-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.6rem;
+    border-radius: var(--radius-xs);
+    border: 1px dashed var(--kfn-signal-border);
+    background: var(--kfn-signal-dim);
+    color: var(--kfn-signal);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .promo-copy-btn:hover {
+    background: rgba(200, 243, 107, 0.22);
+  }
+
+  .copy-hint {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  .tag-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .action-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+
+  .btn-xs {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .detail-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--kfn-signal);
+    white-space: nowrap;
+  }
+
+  .detail-link:hover {
+    text-decoration: underline;
+  }
+
+  .transparency-note {
+    margin: 0.85rem 0 0;
+    font-size: 0.8rem;
+    color: var(--kfn-ink-subtle);
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-brand-compare]').forEach((root) => {
+    const routeSel = root.querySelector('[data-filter="route"]');
+    const protoSel = root.querySelector('[data-filter="protocol"]');
+    const platSel = root.querySelector('[data-filter="platform"]');
+    const resetBtn = root.querySelector('#bcReset');
+    const countEl = root.querySelector('#bcCount');
+    const rows = Array.from(root.querySelectorAll('#bcBody tr'));
+
+    const apply = () => {
+      const r = routeSel.value;
+      const p = protoSel.value;
+      const pl = platSel.value;
+      let visible = 0;
+      rows.forEach((tr) => {
+        const matchR = r === 'all' || (tr.dataset.routes || '').split('|').includes(r);
+        const matchP = p === 'all' || (tr.dataset.protocols || '').split('|').includes(p);
+        const matchPl = pl === 'all' || (tr.dataset.platforms || '').split('|').includes(pl);
+        const show = matchR && matchP && matchPl;
+        tr.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = `当前显示 ${visible} 个核验品牌`;
+    };
+
+    routeSel?.addEventListener('change', apply);
+    protoSel?.addEventListener('change', apply);
+    platSel?.addEventListener('change', apply);
+    resetBtn?.addEventListener('click', () => {
+      routeSel.value = 'all';
+      protoSel.value = 'all';
+      platSel.value = 'all';
+      apply();
+    });
+
+    root.querySelectorAll('.promo-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy') || '';
+        const hint = btn.querySelector('.copy-hint');
+        try {
+          await navigator.clipboard.writeText(code);
+          if (hint) {
+            hint.textContent = '已复制';
+            setTimeout(() => (hint.textContent = '复制'), 1500);
+          }
+        } catch {
+          if (hint) hint.textContent = code;
+        }
+      });
+    });
+  });
+</script>

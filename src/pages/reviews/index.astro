@@ -1,0 +1,38 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import BrandCompare from '../../components/BrandCompare.astro';
+
+const title = '梯子品牌评测方法与客观记录规范｜TiziNotes';
+const description = '公开 TiziNotes 梯子笔记的品牌评测标准：套餐核验、线路架构验证、协议与客户端兼容性检查及商业推广披露原则。';
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1="梯子品牌评测方法与档案总览"
+  noteId="TN-REVIEWS-INDEX"
+  categoryLabel="品牌评测"
+  directAnswer="TiziNotes 不虚构亲测经历与测速截图，所有品牌评测均基于可复核的官方套餐资料、公开线路架构与标准客户端兼容性测试。"
+  updatedDate="2026-12-06"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '品牌评测', href: '/reviews/' },
+  ]}
+  relatedLinks={[
+    { label: '品牌研究笔记数据库', href: '/brands/' },
+    { label: '梯子透明对比', href: '/ladder/compare/' },
+    { label: '编辑原则与商业披露', href: '/research/' },
+  ]}
+>
+  <h2 id="criteria">评测五大核验维度</h2>
+  <ol>
+    <li><strong>套餐与价格真实性：</strong>直接核对官方定价页面，明确标注月付、年付、流量重置周期与流量倍率。</li>
+    <li><strong>线路架构透明度：</strong>区分直连、BGP 中转与 IPLC/IEPL 专线，不盲信营销口号。</li>
+    <li><strong>协议与客户端生态：</strong>验证对 Clash Verge (Mihomo)、Shadowrocket、V2RayN、v2rayNG 与 sing-box 的订阅支持。</li>
+    <li><strong>IP 与场景适配：</strong>客观标注机房 IP、原生 IP 或家宽/住宅 IP 说明，不做出绝对的流媒体或 AI 解锁承诺。</li>
+    <li><strong>更新时间与变更日志：</strong>每一份品牌档案均记录最近核验日期与资料来源。</li>
+  </ol>
+
+  <h2 id="database">当前品牌档案索引</h2>
+  <BrandCompare />
+</ArticleLayout>

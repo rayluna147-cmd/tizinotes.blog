@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '全站搜索：检索梯子推荐、线路、协议与客户端笔记｜TiziNotes';
+const description = '使用 Pagefind 全文检索引擎快速查找 TiziNotes 梯子笔记中的品牌档案、IPLC/BGP线路、Clash/小火箭教程与故障排查方案。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '全站搜索', href: '/search/' },
+  ]}
+>
+  <section class="section-block" data-pagefind-ignore>
+    <div class="container container-narrow">
+      <nav class="breadcrumbs"><a href="/">首页</a><span>/</span><span>全站搜索</span></nav>
+      <span class="kfn-eyebrow">PAGEFIND // FULL-TEXT SEARCH</span>
+      <h1 class="page-h1">全站研究笔记检索</h1>
+      <p class="page-lead">输入关键词即时检索所有专题、品牌档案、线路原理、协议百科与客户端教程。</p>
+
+      <div class="quick-tags">
+        {SITE.hotKeywords.map((kw) => (
+          <button type="button" class="quick-tag" data-search-term={kw.label}>{kw.label}</button>
+        ))}
+      </div>
+
+      <div id="search" class="pagefind-host"></div>
+      <p class="search-fallback-note" id="searchNote" hidden>
+        提示：Pagefind 静态索引在执行 <code>npm run build</code> 后生成。本地开发模式（<code>npm run dev</code>）下请使用 <code>npm run preview</code> 体验完整搜索。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+
+<style>
+  .page-h1 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.85rem, 3.5vw, 2.5rem); font-weight: 800; }
+  .page-lead { margin: 0 0 1.25rem; color: var(--kfn-ink-muted); }
+  .quick-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .quick-tag {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--kfn-border-strong);
+    background: var(--kfn-surface);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .quick-tag:hover { border-color: var(--kfn-signal); color: var(--kfn-signal); }
+  .pagefind-host {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #C8F36B;
+    --pagefind-ui-text: #F2F0E8;
+    --pagefind-ui-background: #17202A;
+    --pagefind-ui-border: rgba(242, 240, 232, 0.2);
+    --pagefind-ui-tag: #222D36;
+    --pagefind-ui-border-radius: 10px;
+  }
+  .search-fallback-note {
+    margin-top: 1.25rem;
+    font-size: 0.86rem;
+    color: var(--kfn-coral);
+  }
+</style>
+
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', async () => {
+    const note = document.getElementById('searchNote');
+    try {
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        if (window.PagefindUI) {
+          const ui = new window.PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            translations: {
+              placeholder: '搜索梯子品牌、线路、客户端或技术问题...',
+              zero_results: '未找到与 [SEARCH_TERM] 相关的研究笔记',
+            },
+          });
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('q');
+          if (q) ui.triggerSearch(q);
+
+          document.querySelectorAll('[data-search-term]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              ui.triggerSearch(btn.getAttribute('data-search-term') || '');
+            });
+          });
+        }
+      };
+      script.onerror = () => {
+        if (note) note.hidden = false;
+      };
+      document.head.appendChild(script);
+    } catch {
+      if (note) note.hidden = false;
+    }
+  });
+</script>

@@ -1,0 +1,497 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KineticHero from '../components/KineticHero.astro';
+import BrandCompare from '../components/BrandCompare.astro';
+import RouteDiagram from '../components/RouteDiagram.astro';
+import ClientMatrix from '../components/ClientMatrix.astro';
+import { SITE } from '../data/site';
+import { BRANDS } from '../data/brands';
+import { ROUTES } from '../data/routes';
+import { IP_TYPES } from '../data/ip';
+import { PROTOCOLS } from '../data/protocols';
+
+const articles = await getCollection('articles');
+const guides = await getCollection('guides');
+const knowledge = await getCollection('knowledge');
+const research = await getCollection('research');
+
+const allPosts = [
+  ...articles.map((p) => ({ ...p, url: `/articles/${p.id}/`, group: '梯子专题' })),
+  ...guides.map((p) => ({ ...p, url: `/guides/${p.id}/`, group: '使用指南' })),
+  ...knowledge.map((p) => ({ ...p, url: `/knowledge/${p.id}/`, group: '网络知识' })),
+  ...research.map((p) => ({ ...p, url: `/research/${p.id}/`, group: '研究档案' })),
+].sort((a, b) => b.data.updatedDate.localeCompare(a.data.updatedDate));
+
+const homeItemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: SITE.homeSeo.h1,
+  description: SITE.homeSeo.description,
+  url: SITE.domain,
+  inLanguage: 'zh-CN',
+};
+---
+
+<BaseLayout
+  title={SITE.homeSeo.title}
+  description={SITE.homeSeo.description}
+  canonicalPath="/"
+  jsonLd={homeItemListSchema}
+>
+  <!-- 01. Kinetic Hero -->
+  <KineticHero articleCount={allPosts.length} brandCount={BRANDS.length} />
+
+  <!-- 02. 年度梯子推荐 (Irregular Bento Grid) -->
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">01 // ANNUAL LADDER GUIDE</span>
+          <h2 class="section-title">2026梯子推荐核心专题</h2>
+          <p class="section-subtitle">按稳定性、性价比、预算与线路特征拆解梯子选择标准，帮助不同网络环境的用户做出透明决策。</p>
+        </div>
+        <a href="/ladder/selection-guide/" class="btn btn-ghost">阅读完整选择指南 →</a>
+      </div>
+
+      <div class="bento-grid">
+        <a href="/ladder/selection-guide/" class="bento-card bento-wide bento-accent">
+          <span class="kfn-note-id">PILLAR // TN-001</span>
+          <h3>2026梯子选择指南：稳定性、线路与预算四步法</h3>
+          <p>从运营商出口特征、线路架构（直连/中转/专线）、协议兼容性到客户端生态，建立一套可验证的梯子评估框架。</p>
+          <span class="bento-cta">进入支柱指南 →</span>
+        </a>
+
+        <a href="/ladder/ranking/" class="bento-card bento-tall">
+          <span class="kfn-note-id">INDEX // TN-002</span>
+          <h3>2026梯子排行榜</h3>
+          <p>按线路类型与真实核验维度分类整理，客观区分商业推广与技术评估，拒绝黑箱打分。</p>
+          <span class="bento-cta">查看分类榜单 →</span>
+        </a>
+
+        <a href="/ladder/stable/" class="bento-card">
+          <span class="kfn-note-id">STABILITY // TN-003</span>
+          <h3>稳定梯子推荐</h3>
+          <p>聚焦晚高峰 20:00–23:30 丢包控制、IPLC/IEPL 专线承载与远程办公低抖动需求。</p>
+        </a>
+
+        <a href="/ladder/value/" class="bento-card">
+          <span class="kfn-note-id">VALUE // TN-004</span>
+          <h3>性价比梯子</h3>
+          <p>解析 BGP 多线中转如何在月付预算与全时段可用性之间取得平衡。</p>
+        </a>
+
+        <a href="/ladder/cheap/" class="bento-card">
+          <span class="kfn-note-id">BUDGET // TN-005</span>
+          <h3>便宜梯子避坑指南</h3>
+          <p>拆解低价直连梯子的真实成本、流量倍率陷阱与晚高峰拥塞取舍。</p>
+        </a>
+
+        <a href="/ladder/compare/" class="bento-card bento-wide-sm">
+          <span class="kfn-note-id">MATRIX // TN-006</span>
+          <h3>梯子透明对比与套餐价格分析</h3>
+          <p>横向对照不同线路、协议、月流量周期与客户端兼容性，不做虚假智能化推荐。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 品牌研究笔记 -->
+  <section class="section-block section-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">02 // BRAND FIELD DATABASE</span>
+          <h2 class="section-title">梯子品牌研究笔记</h2>
+          <p class="section-subtitle">独立可扩展的品牌档案库：按线路、协议与客户端筛选，所有价格与状态均标明资料来源与更新时间。</p>
+        </div>
+        <a href="/brands/" class="btn btn-ghost">查看全部品牌档案 →</a>
+      </div>
+
+      <BrandCompare />
+    </div>
+  </section>
+
+  <!-- 04. 线路研究实验室 -->
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">03 // ROUTE RESEARCH LAB</span>
+          <h2 class="section-title">线路研究实验室：中转、BGP、直连与 IPLC / IEPL</h2>
+          <p class="section-subtitle">理解数据从本地设备到海外落地节点的每一跳，才能判断一款梯子为什么在晚高峰稳或不稳。</p>
+        </div>
+        <a href="/routes/relay/" class="btn btn-ghost">线路架构总览 →</a>
+      </div>
+
+      <RouteDiagram />
+
+      <div class="route-grid">
+        {ROUTES.map((route, idx) => (
+          <a href={`/routes/${route.slug}/`} class="route-card">
+            <div class="route-card-top">
+              <span class="kfn-note-id">ROUTE 0{idx + 1}</span>
+              <span class="kfn-badge">{route.costTier}</span>
+            </div>
+            <h3>{route.shortName}</h3>
+            <p>{route.summary}</p>
+            <div class="route-meta">晚高峰表现：{route.peakStability}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. IP 类型研究 -->
+  <section class="section-block section-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">04 // IP INTELLIGENCE</span>
+          <h2 class="section-title">IP 类型研究：原生IP、家宽IP、住宅IP 与静态IP</h2>
+          <p class="section-subtitle">厘清 RIR 注册地、ASN 归属与风控纯净度的区别，避免被模糊营销术语误导。</p>
+        </div>
+        <a href="/ip/native/" class="btn btn-ghost">深入阅读 IP 研究 →</a>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>IP 类型</th>
+              <th>核心定义与 WHOIS/ASN 特征</th>
+              <th>风控特征</th>
+              <th>典型适用场景</th>
+              <th>专题</th>
+            </tr>
+          </thead>
+          <tbody>
+            {IP_TYPES.map((ip) => (
+              <tr>
+                <td><strong>{ip.shortName}</strong></td>
+                <td>{ip.whoisFeature}</td>
+                <td>{ip.riskProfile}</td>
+                <td>{ip.typicalUse.join('、')}</td>
+                <td><a href={`/ip/${ip.slug}/`} class="inline-link">详解 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 客户端实验室 -->
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">05 // CLIENT LAB</span>
+          <h2 class="section-title">梯子客户端实验室</h2>
+          <p class="section-subtitle">覆盖 Clash Verge、Mihomo、Shadowrocket 小火箭、Quantumult X、Stash、V2RayN、v2rayNG 与 sing-box。</p>
+        </div>
+        <a href="/clients/" class="btn btn-ghost">客户端完整百科 →</a>
+      </div>
+
+      <ClientMatrix />
+    </div>
+  </section>
+
+  <!-- 07. 协议研究 -->
+  <section class="section-block section-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">06 // PROTOCOL ENCYCLOPEDIA</span>
+          <h2 class="section-title">代理协议百科：SS、SSR、V2Ray、Trojan 与 sing-box</h2>
+          <p class="section-subtitle">拆解加密方式、传输层伪装与内核生态演变。</p>
+        </div>
+        <a href="/protocol/compare/" class="btn btn-ghost">查看协议横向对比 →</a>
+      </div>
+
+      <div class="proto-grid">
+        {PROTOCOLS.map((proto) => (
+          <a href={`/protocol/${proto.slug}/`} class="proto-card">
+            <span class="kfn-badge kfn-badge--signal">{proto.shortName}</span>
+            <h3>{proto.name}</h3>
+            <p>{proto.summary}</p>
+            <span class="proto-enc">加密/传输：{proto.transport}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. 设备指南 -->
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">07 // PLATFORM GUIDES</span>
+          <h2 class="section-title">全平台设备使用指南</h2>
+          <p class="section-subtitle">按操作系统快速匹配最合适的开源客户端、订阅导入方式与系统代理/TUN 配置。</p>
+        </div>
+      </div>
+
+      <div class="platform-strip">
+        <a href="/platform/windows/" class="platform-pill"><strong>Windows 梯子</strong><span>Clash Verge / V2RayN</span></a>
+        <a href="/platform/mac/" class="platform-pill"><strong>Mac 梯子</strong><span>Clash Verge / Stash / sing-box</span></a>
+        <a href="/platform/android/" class="platform-pill"><strong>Android 梯子</strong><span>v2rayNG / Clash Meta</span></a>
+        <a href="/platform/ios/" class="platform-pill"><strong>iOS 梯子</strong><span>Shadowrocket / Quantumult X / Stash</span></a>
+        <a href="/platform/linux/" class="platform-pill"><strong>Linux 梯子</strong><span>Clash Verge / Mihomo / sing-box</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. 研究笔记 & 10. 最新文章 -->
+  <section class="section-block section-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="kfn-eyebrow">08 // FIELD NOTES & LATEST</span>
+          <h2 class="section-title">研究笔记与最新深度文章</h2>
+          <p class="section-subtitle">涵盖订阅导入、流量倍率、节点延迟、DNS、TUN 模式、AI 工具与流媒体网络知识。</p>
+        </div>
+        <a href="/knowledge/" class="btn btn-ghost">浏览全部知识库 →</a>
+      </div>
+
+      <div class="notes-index">
+        {allPosts.slice(0, 8).map((post) => (
+          <a href={post.url} class="note-row">
+            <div class="note-row-meta">
+              <span class="kfn-note-id">{post.data.noteId}</span>
+              <span class="kfn-badge">{post.group}</span>
+              <span class="kfn-note-id">{post.data.updatedDate}</span>
+            </div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-alt {
+    background: rgba(23, 32, 42, 0.45);
+    border-block: 1px solid var(--kfn-border);
+  }
+
+  /* Irregular Bento Grid */
+  .bento-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .bento-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .bento-wide { grid-column: span 8; }
+    .bento-tall { grid-column: span 4; grid-row: span 2; }
+    .bento-card:nth-child(3) { grid-column: span 4; }
+    .bento-card:nth-child(4) { grid-column: span 4; }
+    .bento-card:nth-child(5) { grid-column: span 5; }
+    .bento-wide-sm { grid-column: span 7; }
+  }
+
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .bento-card:hover {
+    border-color: var(--kfn-signal-border);
+    transform: translateY(-2px);
+  }
+
+  .bento-accent {
+    background: linear-gradient(135deg, rgba(200, 243, 107, 0.1), rgba(23, 32, 42, 0.95) 65%);
+    border-color: var(--kfn-signal-border);
+  }
+
+  .bento-card h3 {
+    margin: 0.55rem 0 0.5rem;
+    font-size: 1.18rem;
+    line-height: 1.35;
+  }
+
+  .bento-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--kfn-ink-muted);
+  }
+
+  .bento-cta {
+    margin-top: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--kfn-signal);
+  }
+
+  /* Routes */
+  .route-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+
+  .route-card {
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+    transition: border-color var(--transition-fast);
+  }
+
+  .route-card:hover {
+    border-color: var(--kfn-signal-border);
+  }
+
+  .route-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+  }
+
+  .route-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+  }
+
+  .route-card p {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--kfn-ink-muted);
+  }
+
+  .route-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--kfn-signal);
+  }
+
+  .inline-link {
+    font-family: var(--font-mono);
+    color: var(--kfn-signal);
+    white-space: nowrap;
+  }
+
+  /* Protocols */
+  .proto-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .proto-card {
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg);
+    border: 1px solid var(--kfn-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .proto-card:hover {
+    border-color: var(--kfn-signal-border);
+  }
+
+  .proto-card h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .proto-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--kfn-ink-muted);
+    flex: 1;
+  }
+
+  .proto-enc {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--kfn-ink-subtle);
+  }
+
+  /* Platforms */
+  .platform-strip {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+
+  .platform-pill {
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+    display: grid;
+    gap: 0.3rem;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .platform-pill:hover {
+    border-color: var(--kfn-signal);
+    transform: translateY(-2px);
+  }
+
+  .platform-pill strong {
+    font-size: 1.02rem;
+  }
+
+  .platform-pill span {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--kfn-ink-muted);
+  }
+
+  /* Field Notes Index */
+  .notes-index {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+
+  .note-row {
+    padding: 1.2rem 1.35rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg);
+    border: 1px solid var(--kfn-border);
+    transition: border-color var(--transition-fast);
+  }
+
+  .note-row:hover {
+    border-color: var(--kfn-signal-border);
+  }
+
+  .note-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .note-row h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .note-row p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--kfn-ink-muted);
+  }
+</style>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="TiziNotes Favicon">
+  <rect width="64" height="64" rx="14" fill="#111820"/>
+  <!-- Folded field-note corner -->
+  <path d="M44 10H54V20L44 10Z" fill="#222D36"/>
+  <path d="M12 10H44L54 20V54H12V10Z" stroke="#2F3E4B" stroke-width="2" fill="none"/>
+  <!-- Tizi / Signal step bars + TN monogram -->
+  <path d="M18 22H36" stroke="#F2F0E8" stroke-width="3.5" stroke-linecap="square"/>
+  <path d="M27 22V44" stroke="#F2F0E8" stroke-width="3.5" stroke-linecap="square"/>
+  <!-- Ascending signal trajectory forming N -->
+  <path d="M35 44V30L46 44V26" stroke="#C8F36B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Signal node marker -->
+  <circle cx="46" cy="24" r="3" fill="#FF8066"/>
+</svg>

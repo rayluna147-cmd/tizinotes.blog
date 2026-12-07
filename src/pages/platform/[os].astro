@@ -1,0 +1,134 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { CLIENTS } from '../../data/clients';
+
+export function getStaticPaths() {
+  const PLATFORMS = [
+  {
+    os: 'windows',
+    name: 'Windows',
+    title: 'Windows梯子客户端指南（2026）：Clash Verge、V2RayN 与 TUN 配置｜TiziNotes',
+    h1: 'Windows 梯子客户端选择与配置指南',
+    desc: '针对 Windows 10/11 整理主流开源梯子客户端（Clash Verge Rev、V2RayN、sing-box），覆盖系统代理、TUN 虚拟网卡模式与防火墙排查。',
+    tips: [
+      '桌面端主力首选 Clash Verge Rev（基于 Mihomo 内核），兼顾规则分流与低内存占用。',
+      '如需多内核切换（Xray-core / sing-box）或批量真连接测速，V2RayN 非常顺手。',
+      '若 IDE、终端或 UWP 应用不走系统代理，请以管理员身份安装服务模式并开启 TUN 模式。',
+    ],
+  },
+  {
+    os: 'mac',
+    name: 'Mac',
+    title: 'Mac梯子客户端指南（2026）：macOS Clash Verge、Stash 与 sing-box｜TiziNotes',
+    h1: 'Mac (macOS) 梯子客户端选择与配置指南',
+    desc: '适配 Apple Silicon (M 系列) 与 Intel Mac 的梯子客户端指南，涵盖 Clash Verge Rev、Stash、Shadowrocket (M 芯片) 与终端代理设置。',
+    tips: [
+      '开源免费首选 Clash Verge Rev（提供 Apple Silicon 原生 ARM64 与 Intel 版本）。',
+      '若已购买 iOS 端 Stash 或 Shadowrocket，M 系列芯片 Mac 也可直接或跨端同步配置。',
+      '开发者可在 ~/.zshrc 中配置快捷函数切换 HTTP_PROXY，或直接启用 TUN 增强模式。',
+    ],
+  },
+  {
+    os: 'android',
+    name: 'Android',
+    title: 'Android安卓梯子客户端指南（2026）：v2rayNG、Clash Meta 与省电设置｜TiziNotes',
+    h1: 'Android（安卓）梯子客户端与使用指南',
+    desc: '汇总 Android 平台主流开源梯子客户端（v2rayNG、Clash Meta for Android、sing-box），讲解分应用代理与后台保活设置。',
+    tips: [
+      '轻量稳定首选 v2rayNG，安装包小巧且对 VLESS Reality 与 Hysteria2 支持迅速。',
+      '需要精细规则分流时，可使用基于 Mihomo 内核的 Clash Meta for Android。',
+      '国产定制安卓系统建议在电池管理中将客户端设为「无限制」，避免锁屏断连。',
+    ],
+  },
+  {
+    os: 'ios',
+    name: 'iOS',
+    title: 'iOS / iPhone梯子客户端指南（2026）：小火箭、Quantumult X 与 Stash｜TiziNotes',
+    h1: 'iOS / iPhone 梯子客户端选择与配置指南',
+    desc: '系统介绍 iPhone / iPad 上最常用的梯子客户端：Shadowrocket 小火箭、Quantumult X 与 Stash，说明非国区 App Store 获取方式与订阅导入。',
+    tips: [
+      '绝大多数 iOS 用户首选 Shadowrocket（小火箭），协议覆盖最全、订阅扫码即用。',
+      '桌面端使用 Clash 的用户可选 Stash，直接复用 YAML 规则配置。',
+      '需要 HTTP 重写与高级脚本分流的用户可考虑 Quantumult X。',
+    ],
+  },
+  {
+    os: 'linux',
+    name: 'Linux',
+    title: 'Linux梯子客户端指南（2026）：Clash Verge、Mihomo、sing-box 与终端代理｜TiziNotes',
+    h1: 'Linux 梯子客户端与命令行代理指南',
+    desc: '面向 Ubuntu、Debian、Arch 与 Fedora 用户的 Linux 梯子指南，覆盖桌面 GUI、systemd 后台守护与终端环境变量代理。',
+    tips: [
+      '桌面环境（GNOME/KDE）可直接使用 Clash Verge Rev 的 .deb / .rpm / AppImage 包。',
+      '无桌面服务器或极简环境推荐直接使用 Mihomo 或 sing-box 配合 systemd 运行。',
+      '命令行工具可通过 export http_proxy / https_proxy 或开启 TUN 模式接管全局流量。',
+    ],
+  },
+] as const;
+
+  return PLATFORMS.map((p) => ({
+    params: { os: p.os },
+    props: { platform: p },
+  }));
+}
+
+const { platform } = Astro.props;
+const matchedClients = CLIENTS.filter((c) => c.platforms.includes(platform.name));
+---
+
+<ArticleLayout
+  title={platform.title}
+  description={platform.desc}
+  h1={platform.h1}
+  noteId={`TN-OS-${platform.os.toUpperCase()}`}
+  categoryLabel="设备使用指南"
+  directAnswer={`${platform.desc} 当前已收录 ${matchedClients.length} 款适配 ${platform.name} 的主流梯子客户端。`}
+  updatedDate="2026-12-06"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '使用指南', href: '/guides/' },
+    { name: `${platform.name}梯子`, href: `/platform/${platform.os}/` },
+  ]}
+  relatedLinks={[
+    { label: '梯子订阅怎么导入', href: '/guides/subscription-import/' },
+    { label: 'TUN模式与系统代理区别', href: '/knowledge/tun-vs-system-proxy/' },
+    { label: '梯子连接失败故障排查', href: '/troubleshooting/' },
+  ]}
+>
+  <h2 id="recommended">适配 {platform.name} 的主流客户端</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>客户端</th>
+        <th>内核</th>
+        <th>授权方式</th>
+        <th>详情教程</th>
+      </tr>
+    </thead>
+    <tbody>
+      {matchedClients.map((c) => (
+        <tr>
+          <td><strong>{c.name}</strong></td>
+          <td>{c.core}</td>
+          <td>{c.pricing}</td>
+          <td><a href={`/clients/${c.slug}/`}>查看教程 →</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="tips">{platform.name} 配置核心要点</h2>
+  <ul>
+    {platform.tips.map((t) => <li>{t}</li>)}
+  </ul>
+
+  <h2 id="workflow">{platform.name} 从零上手三步法</h2>
+  <ol>
+    <li><strong>先装对正版开源客户端：</strong>从上方对照表挑选一款适配 {platform.name} 的主力软件（桌面端首选 Clash Verge Rev，iOS 首选小火箭，安卓首选 v2rayNG）。</li>
+    <li><strong>导入订阅并切换规则模式：</strong>在梯子官网后台复制订阅链接粘贴导入，确认开启「规则模式（Rule）」，避免国内流量绕路。</li>
+    <li><strong>晚高峰实测选优：</strong>在晚上 20:30–22:30 跑一次 URL-Test 真连接测试，避开拥挤的 1 号热门节点，使用 AI 工具时避开香港节点固定日本/新加坡/美国。</li>
+  </ol>
+
+  <h2 id="picks">适合 {platform.name} 用户的 2026 梯子参考</h2>
+  <p>如果您还在挑选梯子服务，可直接查看 <a href="/ladder/ranking/">2026 六大梯子真实排行榜</a>：预算 100 元以内包年首选 <a href="/brands/guangnianti/">光年梯</a>（89 元/年，优惠码 <code>GNT80</code>）与 <a href="/brands/jilianyun/">极连云</a>（96 元/年，优惠码 <code>JLY888</code>），按月灵活付费可看 <a href="/brands/kuaili/">快狸</a> 与 <a href="/brands/sujie/">速界</a>。</p>
+</ArticleLayout>

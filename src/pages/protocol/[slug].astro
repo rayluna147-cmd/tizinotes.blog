@@ -1,0 +1,66 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { PROTOCOLS } from '../../data/protocols';
+
+export function getStaticPaths() {
+  return PROTOCOLS.map((protocol) => ({
+    params: { slug: protocol.slug },
+    props: { protocol },
+  }));
+}
+
+const { protocol } = Astro.props;
+const title = `${protocol.name}详解：加密原理、客户端兼容与优缺点｜TiziNotes`;
+const description = `${protocol.keyword}深度技术解析：${protocol.summary} 覆盖加密方式、传输层特征与推荐客户端。`;
+const headings = [
+  { depth: 2, slug: 'principle', text: '协议定位与技术原理' },
+  { depth: 2, slug: 'pros-cons', text: '核心优势与局限' },
+  { depth: 2, slug: 'clients', text: '推荐兼容客户端' },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1={`${protocol.name}百科笔记`}
+  noteId={`TN-PROTO-${protocol.slug.toUpperCase()}`}
+  categoryLabel="协议百科"
+  directAnswer={`${protocol.summary} 传输方式：${protocol.transport}；加密方案：${protocol.encryption}。`}
+  updatedDate="2026-12-06"
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '协议百科', href: '/protocol/compare/' },
+    { name: protocol.shortName, href: `/protocol/${protocol.slug}/` },
+  ]}
+  relatedLinks={[
+    { label: '主流代理协议全面横向对比', href: '/protocol/compare/' },
+    ...PROTOCOLS.filter((p) => p.slug !== protocol.slug).slice(0, 3).map((p) => ({
+      label: p.name,
+      href: `/protocol/${p.slug}/`,
+    })),
+  ]}
+>
+  <h2 id="principle">协议定位与技术原理</h2>
+  <p>{protocol.summary}</p>
+  <table>
+    <tbody>
+      <tr><th>协议阶段</th><td>{protocol.yearEra}</td></tr>
+      <tr><th>加密方式</th><td>{protocol.encryption}</td></tr>
+      <tr><th>传输承载</th><td>{protocol.transport}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="pros-cons">核心优势与局限</h2>
+  <h3>主要优势</h3>
+  <ul>{protocol.strengths.map((s) => <li>{s}</li>)}</ul>
+  <h3>已知局限</h3>
+  <ul>{protocol.weaknesses.map((w) => <li>{w}</li>)}</ul>
+
+  <h2 id="clients">推荐兼容客户端</h2>
+  <p>支持 {protocol.shortName} 的主流客户端包括：{protocol.recommendedClients.join('、')}。前往 <a href="/clients/">客户端实验室</a> 查看各系统详细安装与订阅导入教程。</p>
+
+  <h2 id="practical">2026 实操选型建议</h2>
+  <p>对绝大多数普通用户来说，没必要为了追求“某个最新冷门协议”而放弃稳定的线路架构。在 IPLC/IEPL 专线或优质 BGP 中转梯子（如 <a href="/brands/guangnianti/">光年梯</a>、<a href="/brands/jilianyun/">极连云</a>）上，Shadowsocks AEAD 与 Trojan 凭借极低的 CPU 开销和全平台兼容性，实际吞吐表现非常扎实；只有在公网直连或强干扰环境下，才需要重点考虑 VLESS Reality 或基于 QUIC 的 Hysteria2。</p>
+  <p>如果你不确定手头订阅里包含了哪些协议，直接安装内置 Mihomo 内核的 <a href="/clients/clash-verge/">Clash Verge Rev</a>（桌面端）或 <a href="/clients/shadowrocket/">Shadowrocket 小火箭</a>（iOS），即可一站式兼容几乎所有现代协议，无需手动折腾参数。</p>
+</ArticleLayout>

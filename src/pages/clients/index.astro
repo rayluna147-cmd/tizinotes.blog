@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClientMatrix from '../../components/ClientMatrix.astro';
+
+const title = '梯子客户端实验室：Clash Verge、小火箭、V2RayN、sing-box 完整索引｜TiziNotes';
+const description =
+  '覆盖 Windows、Mac、Android、iOS 与 Linux 的梯子客户端完整百科与兼容性矩阵，包含 Clash、Clash Verge、Shadowrocket、Quantumult X、Stash、V2RayN、v2rayNG 与 sing-box。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '客户端实验室', href: '/clients/' },
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>客户端实验室</span>
+      </nav>
+      <span class="kfn-eyebrow">CLIENT LAB // 10 CLIENTS</span>
+      <h1 class="page-h1">梯子客户端实验室与兼容性索引</h1>
+      <p class="page-lead">
+        按操作系统筛选最适合的代理客户端，查看内核架构、协议支持、付费模式与完整订阅导入教程。
+      </p>
+      <ClientMatrix />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+  }
+  .page-lead {
+    margin: 0 0 2rem;
+    color: var(--kfn-ink-muted);
+    max-width: 68ch;
+  }
+</style>

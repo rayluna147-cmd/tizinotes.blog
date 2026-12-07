@@ -1,0 +1,158 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return BRANDS.map((brand) => {
+    const reviewEntry = reviews.find((r) => r.data.brandSlug === brand.slug) || null;
+    return {
+      params: { slug: brand.slug },
+      props: { brand, reviewEntry },
+    };
+  });
+}
+
+const { brand, reviewEntry } = Astro.props;
+const rendered = reviewEntry ? await render(reviewEntry) : null;
+const ReviewContent = rendered?.Content;
+const headings = [
+  { depth: 2, slug: 'ranking-reason', text: `为什么${brand.brandName}排在第 ${brand.rank} 位？` },
+  { depth: 2, slug: 'plans', text: '官方套餐价格与流量明细' },
+  ...(rendered?.headings || []),
+];
+
+const title = `2026 ${brand.brandName}深度测评（第${brand.rank}名）：套餐价格、优惠码 ${brand.promoCode} 与选购建议｜TiziNotes`;
+const description = `${brand.brandName}真实测评与套餐分析：折前 ${brand.monthlyPrice}，${brand.featuredPickNote || brand.positioning}，专属优惠码 ${brand.promoCode}。`;
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1={`2026 ${brand.brandName}深度测评（综合排名第 ${brand.rank}）`}
+  noteId={`TN-REVIEW-0${brand.rank}`}
+  categoryLabel={`品牌深度测评 · NO.${brand.rank}`}
+  directAnswer={`${brand.rankingReason} 官方折前 ${brand.monthlyPrice}，专属优惠码：${brand.promoCode}。`}
+  updatedDate={brand.lastUpdated}
+  headings={headings}
+  sources={brand.sourceRecords.map((s) => `${s.label}（${s.recordedAt}）：${s.note}`)}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '品牌笔记', href: '/brands/' },
+    { name: `${brand.brandName}测评`, href: `/brands/${brand.slug}/` },
+  ]}
+  relatedLinks={[
+    { label: '2026梯子排行榜（六家完整对比）', href: '/ladder/ranking/' },
+    ...BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 3).map((b) => ({
+      label: `#${b.rank} ${b.brandName}深度测评`,
+      href: `/brands/${b.slug}/`,
+    })),
+  ]}
+>
+  <div class="brand-cta-banner">
+    <div>
+      <div class="cta-rank">TiziNotes 2026 综合排名第 {brand.rank} 名 · {brand.brandName}</div>
+      <div class="cta-pick">{brand.featuredPickNote || brand.positioning}</div>
+      <div class="cta-promo">专属优惠码：<code>{brand.promoCode}</code>（下单结算时填写）</div>
+    </div>
+    {brand.affiliateUrl && (
+      <a
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="cta-jump-btn"
+      >
+        前往{brand.brandName}官网 ↗
+      </a>
+    )}
+  </div>
+
+  <h2 id="ranking-reason">为什么{brand.brandName}排在第 {brand.rank} 位？</h2>
+  <p>{brand.rankingReason}</p>
+
+  <h2 id="plans">官方套餐价格与流量明细（折前）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>套餐名称</th>
+        <th>折前价格</th>
+        <th>流量额度</th>
+        <th>计费周期</th>
+        <th>备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      {brand.plans.map((p) => (
+        <tr>
+          <td><strong>{p.name}</strong></td>
+          <td>
+            {p.monthlyPriceCny !== null
+              ? `¥${p.monthlyPriceCny} / 月`
+              : p.annualPriceCny !== null
+                ? (p.trafficCycle.includes('不限时') ? `¥${p.annualPriceCny}（不限时）` : `¥${p.annualPriceCny} / 年`)
+                : '以官网为准'}
+          </td>
+          <td>{p.trafficLabel || (p.trafficGb ? `${p.trafficGb}G` : '以官网为准')}</td>
+          <td>{p.trafficCycle}</td>
+          <td>{p.notes || '可叠加优惠码 ' + brand.promoCode}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {ReviewContent && <ReviewContent />}
+</ArticleLayout>
+
+<style>
+  .brand-cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    background: #111820;
+    color: #F2F0E8;
+    border: 1px solid rgba(200, 243, 107, 0.35);
+  }
+  .cta-rank {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #C8F36B;
+    font-weight: 700;
+  }
+  .cta-pick {
+    margin-top: 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #F2F0E8;
+  }
+  .cta-promo {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    color: #A3B1BF;
+  }
+  .cta-promo code {
+    background: rgba(200, 243, 107, 0.16) !important;
+    color: #C8F36B !important;
+    padding: 0.15rem 0.45rem !important;
+    font-weight: 700;
+  }
+  .cta-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.3rem;
+    border-radius: 8px;
+    background: #C8F36B;
+    color: #111820 !important;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .cta-jump-btn:hover {
+    background: #d8f892;
+  }
+</style>

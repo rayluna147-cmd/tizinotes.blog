@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 40" fill="none" aria-label="TiziNotes 梯子笔记">
+  <rect x="1" y="1" width="38" height="38" rx="8" fill="#18222C" stroke="#2F3E4B" stroke-width="1.2"/>
+  <path d="M28 6H34V12L28 6Z" fill="#C8F36B" fill-opacity="0.35"/>
+  <path d="M10 14H22" stroke="#F2F0E8" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M16 14V29" stroke="#F2F0E8" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M21 29V19L29 29V16" stroke="#C8F36B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="14.5" r="2" fill="#FF8066"/>
+  <text x="48" y="20" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em" fill="#F2F0E8">Tizi<tspan fill="#C8F36B">Notes</tspan></text>
+  <text x="48" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.12em" fill="#94A3B8">梯子笔记</text>
+</svg>

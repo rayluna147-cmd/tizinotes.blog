@@ -1,0 +1,140 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/icons/logo-dark.svg" alt="TiziNotes 梯子笔记 Logo" width="210" height="48" />
+      <p class="footer-tagline">{SITE.tagline}</p>
+      <p class="footer-desc">
+        TiziNotes（梯子笔记）是一个以 2026 梯子推荐为核心入口，持续整理梯子品牌资料、线路架构、IP 类型、代理协议与客户端使用知识的中文技术研究博客。
+      </p>
+      <p class="footer-meta">正式域名：{SITE.domain} · 数据最近更新：{SITE.lastContentUpdate}</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>核心专题</h3>
+      <ul>
+        <li><a href="/">2026梯子推荐</a></li>
+        <li><a href="/ladder/ranking/">2026梯子排行榜</a></li>
+        <li><a href="/ladder/stable/">稳定梯子推荐</a></li>
+        <li><a href="/ladder/value/">性价比梯子</a></li>
+        <li><a href="/ladder/compare/">梯子对比工具</a></li>
+        <li><a href="/brands/">品牌研究笔记</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>技术与客户端</h3>
+      <ul>
+        <li><a href="/routes/relay/">中转与BGP线路</a></li>
+        <li><a href="/routes/iplc/">IPLC / IEPL 专线</a></li>
+        <li><a href="/ip/native/">原生IP与家宽IP</a></li>
+        <li><a href="/protocol/compare/">代理协议百科</a></li>
+        <li><a href="/clients/">客户端实验室</a></li>
+        <li><a href="/troubleshooting/">故障排查指南</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>编辑与透明声明</h3>
+      <ul>
+        <li><a href="/research/#about">关于梯子笔记</a></li>
+        <li><a href="/research/#editorial">编辑原则与资料来源</a></li>
+        <li><a href="/research/#methodology">评测与研究方法</a></li>
+        <li><a href="/research/#disclosure">商业推广披露</a></li>
+        <li><a href="/research/#correction">内容纠错与联系</a></li>
+        <li><a href="/sitemap-index.xml">XML 网站地图</a></li>
+        <li><a href="/rss.xml">RSS 订阅源</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {SITE.currentYear} {SITE.brandEn}｜{SITE.brandZh} (tizinotes.blog). All rights reserved.</span>
+    <span>KINETIC FIELD NOTES · 客观记录 · 不虚构实测数据</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    padding-block: 3.5rem 2rem;
+    background: #0c1218;
+    border-top: 1px solid var(--kfn-border);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+  }
+
+  .footer-tagline {
+    margin: 0.9rem 0 0.4rem;
+    font-weight: 700;
+    color: var(--kfn-signal);
+    font-size: 0.95rem;
+  }
+
+  .footer-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--kfn-ink-muted);
+    max-width: 40ch;
+  }
+
+  .footer-meta {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--kfn-ink-subtle);
+  }
+
+  .footer-col h3 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--kfn-ink);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .footer-col a {
+    font-size: 0.86rem;
+    color: var(--kfn-ink-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-col a:hover {
+    color: var(--kfn-signal);
+  }
+
+  .footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--kfn-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--kfn-ink-subtle);
+  }
+</style>

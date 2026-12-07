@@ -1,0 +1,50 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const title = '梯子故障排查指南：连接失败、节点超时、订阅无法更新怎么办｜TiziNotes';
+const description =
+  '结构化梯子网络故障排查手册，解决节点连接失败、延迟超时、订阅无法更新、开启后国内变慢以及关闭梯子后无法上网等高频问题。';
+const headings = [
+  { depth: 2, slug: 'timeout', text: '1. 梯子节点全部超时或连接失败' },
+  { depth: 2, slug: 'sub-fail', text: '2. 订阅链接无法更新怎么办' },
+  { depth: 2, slug: 'slow-cn', text: '3. 开启梯子后国内网站变慢' },
+  { depth: 2, slug: 'no-net', text: '4. 关闭梯子后电脑无法上网' },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1="梯子常见连接问题与故障排查指南"
+  noteId="TN-TROUBLESHOOT"
+  categoryLabel="故障排查"
+  directAnswer="遇到梯子连接失败时，按顺序检查：1）系统时间是否同步（尤其 VMess 协议）；2）套餐流量与有效期；3）订阅是否已更新到最新节点；4）是否与浏览器代理插件或系统防火墙冲突。"
+  updatedDate="2026-12-06"
+  schemaType="HowTo"
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '故障排查', href: '/troubleshooting/' },
+  ]}
+  relatedLinks={[
+    { label: 'TUN模式与系统代理区别', href: '/knowledge/tun-vs-system-proxy/' },
+    { label: 'DNS污染与Fake-IP解析', href: '/knowledge/dns-guide/' },
+    { label: '节点延迟与丢包原理', href: '/knowledge/latency-and-packet-loss/' },
+  ]}
+>
+  <h2 id="timeout">1. 梯子节点全部超时或连接失败</h2>
+  <ul>
+    <li><strong>校准系统时间：</strong>VMess 等协议要求本地时间与标准 UTC 时间误差在 90 秒以内，请开启 Windows/macOS 自动同步网络时间。</li>
+    <li><strong>核查套餐状态：</strong>登录服务商后台确认套餐未到期、流量未耗尽，且未超过同时在线设备数限制。</li>
+    <li><strong>切换核心或协议：</strong>如果订阅包含 VLESS Reality / Hysteria2 节点，请确保使用 Mihomo (Clash Verge Rev) 或新版 sing-box / Shadowrocket，旧版 Clash for Windows 无法解析新协议。</li>
+  </ul>
+
+  <h2 id="sub-fail">2. 订阅链接无法更新怎么办</h2>
+  <p>部分订阅域名在直连环境下可能无法拉取。解决方法：在客户端设置中勾选「通过代理更新订阅」（若当前有可用节点），或登录服务商最新备用官网获取新的订阅地址与镜像链接。</p>
+
+  <h2 id="slow-cn">3. 开启梯子后国内网站变慢</h2>
+  <p>检查客户端是否误选了「全局模式（Global）」。日常请保持「规则模式（Rule）」，让国内域名与 IP 直连，仅海外流量走代理节点。</p>
+
+  <h2 id="no-net">4. 关闭梯子后电脑无法上网</h2>
+  <p>当客户端异常崩溃或强制结束进程时，Windows/macOS 的「系统代理」可能残留本地端口（如 <code>127.0.0.1:7897</code>）。解决方法：重新打开客户端并正常关闭「系统代理」，或在系统「网络和 Internet → 代理」中手动关闭代理服务器开关。</p>
+</ArticleLayout>

@@ -1,0 +1,164 @@
+---
+import { CLIENTS } from '../data/clients';
+
+const platforms = ['All', 'Windows', 'Mac', 'Android', 'iOS', 'Linux'] as const;
+---
+
+<div class="client-matrix" data-client-matrix>
+  <div class="os-tabs" role="tablist" aria-label="按操作系统筛选客户端">
+    {platforms.map((os, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`os-tab ${idx === 0 ? 'is-active' : ''}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-os={os}
+      >
+        {os === 'All' ? '全部系统' : os}
+      </button>
+    ))}
+  </div>
+
+  <div class="client-grid">
+    {CLIENTS.map((client) => (
+      <article class="client-card" data-platforms={client.platforms.join('|')}>
+        <div class="client-card-head">
+          <h3><a href={`/clients/${client.slug}/`}>{client.name}</a></h3>
+          <span class="kfn-note-id">{client.core}</span>
+        </div>
+        <p class="client-summary">{client.summary}</p>
+        <div class="client-tags">
+          {client.platforms.map((p) => <span class="kfn-badge">{p}</span>)}
+        </div>
+        <div class="client-foot">
+          <span class="client-price">{client.pricing}</span>
+          <a href={`/clients/${client.slug}/`} class="client-link">查看教程 →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .os-tab {
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--kfn-border-strong);
+    background: var(--kfn-bg-elevated);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--kfn-ink-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .os-tab:hover {
+    border-color: var(--kfn-signal);
+    color: var(--kfn-ink);
+  }
+
+  .os-tab.is-active {
+    background: var(--kfn-signal);
+    border-color: var(--kfn-signal);
+    color: #111820;
+    font-weight: 700;
+  }
+
+  .client-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .client-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .client-card:hover {
+    border-color: var(--kfn-signal-border);
+    transform: translateY(-2px);
+  }
+
+  .client-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .client-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+  }
+
+  .client-card h3 a:hover {
+    color: var(--kfn-signal);
+  }
+
+  .client-summary {
+    margin: 0 0 0.85rem;
+    font-size: 0.86rem;
+    color: var(--kfn-ink-muted);
+    flex: 1;
+  }
+
+  .client-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .client-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--kfn-border);
+    font-size: 0.78rem;
+  }
+
+  .client-price {
+    color: var(--kfn-ink-subtle);
+  }
+
+  .client-link {
+    font-family: var(--font-mono);
+    color: var(--kfn-signal);
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-client-matrix]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('.os-tab'));
+    const cards = Array.from(root.querySelectorAll('.client-card'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const os = tab.dataset.os;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((card) => {
+          const list = (card.dataset.platforms || '').split('|');
+          card.style.display = os === 'All' || list.includes(os) ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>

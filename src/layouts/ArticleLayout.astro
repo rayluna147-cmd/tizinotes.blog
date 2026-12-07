@@ -1,0 +1,360 @@
+---
+import BaseLayout, { type BreadcrumbItem } from './BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1?: string;
+  noteId?: string;
+  categoryLabel: string;
+  directAnswer: string;
+  updatedDate: string;
+  sources?: string[];
+  headings?: Heading[];
+  breadcrumbs: BreadcrumbItem[];
+  schemaType?: 'Article' | 'BlogPosting' | 'TechArticle' | 'HowTo';
+  relatedLinks?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  h1 = title.replace(/｜TiziNotes$/, ''),
+  noteId = 'TN-FIELD-NOTE',
+  categoryLabel,
+  directAnswer,
+  updatedDate,
+  sources = ['TiziNotes 梯子笔记编辑部技术整理'],
+  headings = [],
+  breadcrumbs,
+  schemaType = 'TechArticle',
+  relatedLinks = [],
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  headline: h1,
+  description,
+  inLanguage: 'zh-CN',
+  dateModified: updatedDate,
+  datePublished: updatedDate,
+  author: {
+    '@type': 'Organization',
+    name: `${SITE.brandEn}｜${SITE.brandZh}`,
+    url: SITE.domain,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: `${SITE.brandEn}｜${SITE.brandZh}`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.domain}/icons/logo-dark.svg`,
+    },
+  },
+  mainEntityOfPage: new URL(Astro.url.pathname, SITE.domain).toString(),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  jsonLd={articleSchema}
+>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <article class="article-shell">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        {breadcrumbs.map((b, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {i === breadcrumbs.length - 1 ? <span>{b.name}</span> : <a href={b.href}>{b.name}</a>}
+          </>
+        ))}
+      </nav>
+
+      <header class="article-hero">
+        <div class="article-meta-row">
+          <span class="kfn-badge kfn-badge--signal">{categoryLabel}</span>
+          <span class="kfn-note-id">{noteId}</span>
+          <span class="kfn-note-id">更新于 {updatedDate}</span>
+        </div>
+        <h1 class="article-h1">{h1}</h1>
+        <p class="article-lead">{description}</p>
+
+        <div class="direct-answer-box">
+          <div class="direct-answer-label">TL;DR · 核心结论直答</div>
+          <p>{directAnswer}</p>
+        </div>
+      </header>
+
+      <div class="article-grid">
+        <div class="paper-sheet article-body">
+          <slot />
+
+          <section class="article-sources" aria-label="资料来源与更新时间">
+            <h2>资料来源与核验说明</h2>
+            <ul>
+              {sources.map((src) => <li>{src}</li>)}
+            </ul>
+            <p class="source-meta">
+              最后核验与更新时间：<strong>{updatedDate}</strong> · 如有资料变动或技术勘误，请参阅
+              <a href="/research/#correction">内容纠错说明</a>。
+            </p>
+          </section>
+
+          {relatedLinks.length > 0 && (
+            <section class="article-related" aria-label="相关阅读">
+              <h2>相关研究笔记</h2>
+              <div class="related-grid">
+                {relatedLinks.map((link) => (
+                  <a href={link.href} class="related-card">
+                    <span>{link.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside class="article-sidebar" data-pagefind-ignore>
+          {tocHeadings.length > 0 && (
+            <nav class="toc-panel" aria-label="文章目录">
+              <div class="toc-title">INDEX · 文章目录</div>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li class={`toc-item toc-depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+              <a href="#main-content" class="back-top-btn">↑ 回到顶部</a>
+            </nav>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--kfn-signal), var(--kfn-coral));
+    z-index: 45;
+    transition: width 80ms linear;
+  }
+
+  .article-shell {
+    padding-block: 2rem 4rem;
+  }
+
+  .article-hero {
+    max-width: 920px;
+    margin-bottom: 2.25rem;
+  }
+
+  .article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .article-h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .article-lead {
+    margin: 0.9rem 0 1.4rem;
+    font-size: 1.02rem;
+    color: var(--kfn-ink-muted);
+    max-width: 70ch;
+  }
+
+  .direct-answer-box {
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--radius-md);
+    background: rgba(200, 243, 107, 0.08);
+    border: 1px solid var(--kfn-signal-border);
+  }
+
+  .direct-answer-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--kfn-signal);
+    margin-bottom: 0.4rem;
+  }
+
+  .direct-answer-box p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--kfn-ink);
+    line-height: 1.7;
+  }
+
+  .article-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 1080px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+  }
+
+  .toc-panel {
+    padding: 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--kfn-bg-elevated);
+    border: 1px solid var(--kfn-border);
+  }
+
+  .toc-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--kfn-signal);
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .toc-item a {
+    display: block;
+    font-size: 0.83rem;
+    color: var(--kfn-ink-muted);
+    padding: 0.22rem 0.5rem;
+    border-left: 2px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .toc-depth-3 a {
+    padding-left: 1.1rem;
+    font-size: 0.78rem;
+  }
+
+  .toc-item a:hover,
+  .toc-item a.is-current {
+    color: var(--kfn-signal);
+    border-left-color: var(--kfn-signal);
+  }
+
+  .back-top-btn {
+    display: block;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--kfn-border);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--kfn-ink-subtle);
+  }
+
+  .back-top-btn:hover {
+    color: var(--kfn-signal);
+  }
+
+  .article-sources {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--kfn-paper-border);
+  }
+
+  .source-meta {
+    font-size: 0.88rem !important;
+    color: var(--kfn-paper-muted) !important;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-top: 1rem;
+  }
+
+  .related-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--kfn-paper-alt);
+    border: 1px solid var(--kfn-paper-border);
+    text-decoration: none !important;
+    color: #0f172a !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .related-card:hover {
+    border-color: #4e7312;
+  }
+</style>
+
+<script is:inline>
+  // Reading progress bar + active TOC highlight
+  const bar = document.getElementById('readingProgress');
+  const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+  const headingEls = tocLinks
+    .map((a) => document.getElementById(a.getAttribute('data-toc-link') || ''))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      bar.style.width = pct + '%';
+    }
+    if (headingEls.length > 0) {
+      let currentId = headingEls[0].id;
+      for (const el of headingEls) {
+        if (el.getBoundingClientRect().top <= 130) currentId = el.id;
+      }
+      tocLinks.forEach((a) => {
+        a.classList.toggle('is-current', a.getAttribute('data-toc-link') === currentId);
+      });
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

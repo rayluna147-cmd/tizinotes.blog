@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const items = (await getCollection('knowledge')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const title = '网络技术知识库：延迟丢包、流量倍率、DNS、TUN模式与AI网络｜TiziNotes';
+const description = '深度网络技术知识库，系统讲解节点延迟与丢包、流量倍率、DNS污染与Fake-IP、TUN模式与系统代理、AI工具与流媒体网络原理。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '网络知识库', href: '/knowledge/' },
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="/">首页</a><span>/</span><span>网络知识库</span></nav>
+      <span class="kfn-eyebrow">KNOWLEDGE BASE // DEEP DIVE</span>
+      <h1 class="page-h1">网络技术与梯子原理知识库</h1>
+      <p class="page-lead">从底层原理拆解延迟、丢包、流量倍率、DNS 分流、TUN 模式以及 AI/流媒体访问机制。</p>
+
+      <div class="card-grid">
+        {items.map((entry) => (
+          <a href={`/knowledge/${entry.id}/`} class="list-card">
+            <span class="kfn-note-id">{entry.data.noteId} · {entry.data.updatedDate}</span>
+            <h2>{entry.data.title}</h2>
+            <p>{entry.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.85rem, 3.5vw, 2.6rem); font-weight: 800; }
+  .page-lead { margin: 0 0 2rem; color: var(--kfn-ink-muted); max-width: 64ch; }
+  .card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .list-card { padding: 1.35rem; border-radius: var(--radius-md); background: var(--kfn-bg-elevated); border: 1px solid var(--kfn-border); }
+  .list-card:hover { border-color: var(--kfn-signal-border); }
+  .list-card h2 { margin: 0.5rem 0; font-size: 1.12rem; }
+  .list-card p { margin: 0; font-size: 0.88rem; color: var(--kfn-ink-muted); }
+</style>

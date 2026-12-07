@@ -1,0 +1,181 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import BrandCompare from '../../components/BrandCompare.astro';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  const LADDER_TOPICS = [
+  {
+    slug: 'ranking',
+    title: `2026梯子排行榜：按线路类型与透明维度分类整理｜TiziNotes`,
+    h1: '2026梯子排行榜：分类评估与透明对比框架',
+    desc: '2026梯子排行榜专题，不采用黑箱打分，按 IPLC/IEPL 专线、BGP 中转与轻量直连分类，结合官方套餐与客户端兼容性透明整理。',
+    directAnswer: '挑选 2026 年梯子不应只看单一“总榜”，而应先确定自己的线路需求（晚高峰刚需选专线，均衡日常选 BGP 中转，轻量查询选直连），再核验套餐流量倍率、客户端兼容性与月付试用成本。',
+    noteId: 'TN-LADDER-RANKING',
+    sections: [
+      {
+        h2: '为什么我们不做黑箱“智能打分排行榜”？',
+        body: '传统推广榜单往往把商业返佣比例伪装成“综合评分”。TiziNotes 坚持将商业推广披露与客观技术维度分离：每一条品牌档案都必须列明线路类型、协议、流量周期、资料来源与核验日期，未核实前明确标注为待核实状态。',
+      },
+      {
+        h2: '2026 六大梯子真实排名与排序逻辑',
+        body: '本次 2026 综合排序严格按「入门门槛 + 同价位流量厚道度 + 套餐形态完整度 + 优惠后实际成本」四项硬指标排定：第1名 光年梯（首推89元/年每月50G小包，18元月付给120G，优惠码 GNT80）；第2名 极连云（首推96元/年每月60G，且独有399元600G不限时包与122元1T低价顶配，优惠码 JLY888）；第3名 快狸（15元起步，灵狸35元250G中档单价极香，优惠码 kl888）；第4名 速界（15元起步，极速版25元130G梯度平滑，优惠码 sujie888）；第5名 边缘节点（25元100G中端标准定位，优惠码 xk808）；第6名 可信云（25元150G、旗舰200元1.2T大流量隐藏选手，优惠码 kxy80）。',
+      },
+    ],
+  },
+  {
+    slug: 'stable',
+    title: '稳定梯子推荐（2026）：晚高峰不掉线与 IPLC/IEPL 专线选择标准｜TiziNotes',
+    h1: '稳定梯子推荐：晚高峰稳定性与专线架构分析',
+    desc: '深度解析稳定梯子的核心决定因素：晚高峰国际出口拥塞、BGP 多线入口、IPLC/IEPL 跨境专线与协议选择，帮助用户避开频繁断连。',
+    directAnswer: '决定梯子是否稳定的核心在于跨境段是否避开公网国际出口拥塞：优先关注具备多线 BGP 入口 + IPLC/IEPL 专线承载、且支持故障自动切换与备用订阅域名的服务。',
+    noteId: 'TN-LADDER-STABLE',
+    sections: [
+      {
+        h2: '晚高峰 20:00–23:30 为什么容易卡顿？',
+        body: '晚高峰期间民用宽带国际出口带宽趋近饱和，普通公网直连会出现明显丢包与延迟抖动。即使节点带宽标称很高，只要跨境段走普通公网，TCP 重传依然会导致网页加载缓慢与 SSH 断开。',
+      },
+      {
+        h2: '判断稳定梯子的 5 个可核验指标',
+        body: '1）跨境传输采用 IPLC/IEPL 专线或高质量三网优化回程；2）入口节点具备多线 BGP 冗余，单入口维护不影响整体可用；3）提供香港、日本、新加坡、美国等多地区备用落地；4）支持 Clash Verge / Shadowrocket / sing-box 原生订阅；5）具备公开的节点状态监控与清晰的月付试用选项。',
+      },
+    ],
+  },
+  {
+    slug: 'value',
+    title: '性价比梯子推荐（2026）：BGP中转、月流量单价与均衡选购指南｜TiziNotes',
+    h1: '性价比梯子指南：在稳定与预算之间取得平衡',
+    desc: '系统拆解性价比梯子的核心特征：BGP 多线中转架构、1x 标准流量倍率、多设备兼容与合理月付预算。',
+    directAnswer: '真正高性价比的梯子不是“绝对价格最低”，而是用中等月付预算获得晚高峰可用、1x 流量倍率透明、且三网接入均衡的 BGP 中转服务。',
+    noteId: 'TN-LADDER-VALUE',
+    sections: [
+      {
+        h2: '性价比的核心公式：有效流量 ÷ 实际可用时长',
+        body: '选购时不能只看标称总流量（例如 500GB），还要核查核心节点（如香港/日本专线）是否设置了 2x 或 5x 流量倍率。100GB 1x 倍率且晚高峰流畅的套餐，实际体验往往远胜 500GB 但晚高峰不可用的低价套餐。',
+      },
+      {
+        h2: 'BGP 中转为何是性价比主力？',
+        body: 'BGP 入口能自动适配电信、联通、移动用户的最近接入点，相比纯直连大幅降低跨网丢包，同时成本又低于全节点 IPLC 专线，是大多数个人用户的均衡选择。',
+      },
+    ],
+  },
+  {
+    slug: 'cheap',
+    title: '便宜梯子推荐与避坑指南（2026）：低预算方案的真实取舍｜TiziNotes',
+    h1: '便宜梯子选择与避坑指南',
+    desc: '客观分析便宜梯子的成本边界：直连架构、按量流量包、晚高峰限速风险与月付防跑路原则。',
+    directAnswer: '低预算用户完全可以选择便宜梯子用于查资料、收发邮件等轻量需求，但务必坚持“先月付试用、核查流量倍率、不轻信永久无限流量宣传”三条底线。',
+    noteId: 'TN-LADDER-CHEAP',
+    sections: [
+      {
+        h2: '便宜梯子的成本结构在哪里？',
+        body: '低价套餐通常采用海外普通机房直连（搭配 VLESS Reality / Hysteria2 抗干扰）或共享带宽中转。其优势是单价低、适合轻量文本查询；局限在于晚高峰吞吐波动较大。',
+      },
+      {
+        h2: '低价选购四大避坑清单',
+        body: '1）警惕超低价年付或“终身套餐”，优先按月或小额按量流量包试用；2）确认是否限制同时在线设备数与 IP 数；3）检查客户端兼容性，避免绑定闭源专用客户端；4）理性看待“全解锁”宣传，流媒体与 AI 访问权限随 IP 池动态变化。',
+      },
+    ],
+  },
+  {
+    slug: 'compare',
+    title: '梯子对比工具（2026）：线路、协议、客户端与套餐透明对照｜TiziNotes',
+    h1: '梯子品牌与技术维度透明对比',
+    desc: '交互式梯子对比页面，支持按线路类型、代理协议与客户端兼容性筛选真实品牌档案，提供透明的参数对照表。',
+    directAnswer: '下方对比表直接读取 TiziNotes 独立品牌数据库，支持按线路、协议与客户端实时筛选，所有字段均标明核验状态与更新日期。',
+    noteId: 'TN-LADDER-COMPARE',
+    sections: [
+      {
+        h2: '如何使用本对比工具？',
+        body: '先在筛选栏中选择你当前使用的客户端（如 Clash Verge 或 Shadowrocket）与期望线路（如 IPLC专线 或 BGP中转），再进入具体品牌档案核对官方套餐与资料来源。',
+      },
+    ],
+  },
+  {
+    slug: 'selection-guide',
+    title: '2026梯子选择指南：新手到进阶的四步决策方法论｜TiziNotes',
+    h1: '2026梯子选择指南：从零看懂线路、协议与客户端',
+    desc: '2026梯子怎么选？本支柱指南用四步法带你理清使用场景、线路类型（直连/中转/专线）、IP属性、客户端选型与套餐预算。',
+    directAnswer: '选梯子只需四步：1）明确主力场景（办公/AI/流媒体/轻量查询）；2）匹配线路（专线/BGP中转/直连）；3）确认客户端兼容（Clash Verge / 小火箭 / V2RayN / sing-box）；4）坚持月付实测晚高峰表现。',
+    noteId: 'TN-LADDER-GUIDE',
+    sections: [
+      {
+        h2: '第一步：按真实使用场景反推需求',
+        body: '如果你每天需要稳定连接 GitHub、SSH、远程会议或高频调用 AI API，晚高峰低抖动比“标称大流量”更重要；如果你仅偶尔查阅文档，轻量按量包或中转入门套餐即可满足。',
+      },
+      {
+        h2: '第二步：读懂线路与 IP 两个核心维度',
+        body: '线路决定“稳不稳、快不快”（见中转、BGP、IPLC/IEPL 专题）；IP 类型决定“是否容易触发地区限制或风控”（见原生IP、家宽IP、住宅IP 专题）。两者独立，切勿混淆。',
+      },
+      {
+        h2: '第三步：优先选择主流开源客户端生态',
+        body: '确保所选服务提供标准 Clash YAML、通用 Base64 或 sing-box 订阅，方便在 Windows、Mac、Android、iOS 与 Linux 间自由迁移。',
+      },
+      {
+        h2: '第四步：月付试用与晚高峰验收',
+        body: '任何评测都无法替代你本地宽带运营商在 20:30–22:30 的真实体验。先购买一个月套餐，测试网页首屏、终端连接与流媒体缓冲后再决定是否续费。',
+      },
+    ],
+  },
+  {
+    slug: 'price',
+    title: '梯子套餐与价格分析（2026）：月付、年付、流量周期与倍率解析｜TiziNotes',
+    h1: '梯子套餐价格结构与月流量估算指南',
+    desc: '拆解梯子套餐的常见计费方式：月付重置、一次性不限时流量包、流量倍率（0.5x/1x/2x）与设备数限制，帮助你估算合理预算。',
+    directAnswer: '评估梯子价格不能只看月付数字，需综合计算“实际可用流量 = 标称流量 ÷ 常用节点倍率”，并根据自身月消耗选择按月重置或一次性不限时流量包。',
+    noteId: 'TN-LADDER-PRICE',
+    sections: [
+      {
+        h2: '常见三类计费模式对比',
+        body: '1）月付/季付周期重置：适合每月用量稳定的高频用户；2）一次性不限时流量包：适合轻度查询或作为备用梯子，避免流量月底浪费；3）独享/静态 IP 附加套餐：面向固定登录环境与跨境业务。',
+      },
+      {
+        h2: '不同人群的月流量参考估算',
+        body: '纯网页浏览与文本 AI 对话：约 20–50GB/月；日常开发（Git/Docker/文档）+ 适量视频：约 80–150GB/月；高频 4K 流媒体与大文件同步：通常需要 200GB 以上。',
+      },
+    ],
+  },
+];
+
+  return LADDER_TOPICS.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<ArticleLayout
+  title={topic.title}
+  description={topic.desc}
+  h1={topic.h1}
+  noteId={topic.noteId}
+  categoryLabel="梯子推荐专题"
+  directAnswer={topic.directAnswer}
+  updatedDate={SITE.lastContentUpdate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '梯子推荐', href: '/ladder/selection-guide/' },
+    { name: topic.h1, href: `/ladder/${topic.slug}/` },
+  ]}
+  relatedLinks={[
+    { label: '2026梯子推荐首页', href: '/' },
+    { label: '梯子品牌研究笔记库', href: '/brands/' },
+    { label: 'IPLC / IEPL 专线解析', href: '/routes/iplc/' },
+    { label: '梯子客户端实验室', href: '/clients/' },
+  ]}
+>
+  {topic.sections.map((sec, idx) => (
+    <>
+      <h2 id={`sec-${idx + 1}`}>{sec.h2}</h2>
+      <p>{sec.body}</p>
+    </>
+  ))}
+
+  {(topic.slug === 'compare' || topic.slug === 'ranking' || topic.slug === 'value' || topic.slug === 'price') && (
+    <div style="margin-top: 2rem;">
+      <BrandCompare />
+    </div>
+  )}
+</ArticleLayout>

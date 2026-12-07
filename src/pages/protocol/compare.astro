@@ -1,0 +1,54 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { PROTOCOLS } from '../../data/protocols';
+
+const title = '代理协议全面对比：SS、SSR、V2Ray、Trojan 与 sing-box 区别｜TiziNotes';
+const description =
+  '横向对比 Shadowsocks (SS)、SSR、V2Ray (VMess/VLESS)、Trojan 与 sing-box 的加密性能、抗干扰能力、维护状态与客户端兼容性。';
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1="常见梯子代理协议全面对比（2026）"
+  noteId="TN-PROTO-COMPARE"
+  categoryLabel="协议百科"
+  directAnswer="专线/中转梯子中 SS (AEAD/2022) 与 Trojan 兼顾吞吐与兼容；直连抗干扰场景推荐 VLESS Reality 或 sing-box 生态的 Hysteria2；SSR 已停止维护，不再作为首选。"
+  updatedDate="2026-12-06"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '协议百科', href: '/protocol/compare/' },
+  ]}
+  relatedLinks={PROTOCOLS.map((p) => ({ label: p.name, href: `/protocol/${p.slug}/` }))}
+>
+  <h2 id="matrix">五大协议核心参数对照表</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>协议</th>
+        <th>定位与维护状态</th>
+        <th>加密方案</th>
+        <th>传输层</th>
+        <th>代表客户端</th>
+      </tr>
+    </thead>
+    <tbody>
+      {PROTOCOLS.map((p) => (
+        <tr>
+          <td><a href={`/protocol/${p.slug}/`}><strong>{p.shortName}</strong></a></td>
+          <td>{p.yearEra}</td>
+          <td>{p.encryption}</td>
+          <td>{p.transport}</td>
+          <td>{p.recommendedClients.slice(0, 3).join(' / ')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="selection">不同场景如何选择协议？</h2>
+  <ul>
+    <li><strong>IPLC / IEPL 专线与 BGP 中转梯子：</strong>优先关注链路质量而非过度复杂的伪装，Shadowsocks AEAD / SS-2022 与 Trojan 在低 CPU 开销下可发挥更高带宽吞吐。</li>
+    <li><strong>公网直连梯子：</strong>推荐支持 VLESS + Reality 或 Hysteria2 的现代协议，并配合 Mihomo (Clash Verge) 或 sing-box 客户端使用。</li>
+    <li><strong>多设备兼容需求：</strong>Trojan 与 Shadowsocks 几乎被所有桌面与移动端客户端原生支持，迁移成本最低。</li>
+  </ul>
+</ArticleLayout>

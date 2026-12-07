@@ -1,0 +1,46 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '关于梯子笔记 TiziNotes：编辑原则、研究方法与商业披露｜TiziNotes';
+const description = '了解 TiziNotes 梯子笔记的品牌定位、编辑独立性原则、资料来源核验流程、商业推广披露声明及内容纠错方式。';
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  h1="关于 TiziNotes（梯子笔记）与研究方法声明"
+  noteId="TN-RESEARCH-CHARTER"
+  categoryLabel="研究方法与透明声明"
+  directAnswer="TiziNotes（https://tizinotes.blog）是一个独立中文网络技术与梯子研究博客。我们坚持客观记录、标明资料来源与更新时间、不虚构实测数据，并将商业推广披露与技术评估严格区分。"
+  updatedDate={SITE.lastContentUpdate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '研究方法与关于我们', href: '/research/' },
+  ]}
+  relatedLinks={[
+    { label: '2026梯子推荐首页', href: '/' },
+    { label: '梯子品牌研究笔记库', href: '/brands/' },
+    { label: '品牌评测方法', href: '/reviews/' },
+  ]}
+>
+  <h2 id="about">关于梯子笔记（TiziNotes）</h2>
+  <p>TiziNotes 由 <strong>Tizi（梯子、网络服务与节点）</strong> 与 <strong>Notes（笔记、记录与知识整理）</strong> 组成。我们的口号是：「每一条线路，都值得认真研究。」</p>
+  <p>我们致力于建立一个长期更新的中文网络技术研究平台，覆盖 2026 梯子推荐、品牌资料档案、线路架构、IP 类型、代理协议、客户端百科与故障排查。</p>
+
+  <h2 id="editorial">编辑原则与资料来源</h2>
+  <ul>
+    <li><strong>事实优先：</strong>所有套餐价格、月流量与线路特征均须对应官方核验记录；尚未核实的字段明确标注为「待核实 / draft」，绝不虚构价格、测速截图或用户评价。</li>
+    <li><strong>术语规范：</strong>全站统一采用清晰、规范的中文技术术语与「梯子」语义体系，同时保留品牌官方专有名称，不篡改事实。</li>
+    <li><strong>明确时效：</strong>每篇研究笔记与品牌档案均标明最后更新时间，仅在内容经过真实核验更新后才调整年度标识。</li>
+  </ul>
+
+  <h2 id="methodology">研究与评测方法</h2>
+  <p>我们从网络工程视角拆解梯子体验：将「线路传输层（直连/BGP中转/IPLC/IEPL）」、「出口 IP 属性（机房/原生/家宽/静态）」、「代理协议栈（SS/V2Ray/Trojan/sing-box）」与「客户端生态」四个维度独立评估，避免笼统的主观打分。</p>
+
+  <h2 id="disclosure">商业推广披露</h2>
+  <p>本站未来在录入已核实商业品牌时，部分外链可能包含推广返佣链接（Affiliate Link），用于维持站点域名与研究运营成本。商业合作不会影响我们对线路架构、流量倍率、局限性与风险的客观记录，商业推荐位与客观技术对比将始终明确区分。</p>
+
+  <h2 id="correction">内容纠错与联系方式</h2>
+  <p>如发现任何技术说明过时、客户端版本变更或品牌套餐信息与官方不符，欢迎通过项目仓库 Issue 或站点联系渠道提交勘误，我们将在核实后第一时间更新页面并记录更新时间。</p>
+</ArticleLayout>
