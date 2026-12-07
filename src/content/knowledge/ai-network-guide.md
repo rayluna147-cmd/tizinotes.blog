@@ -53,3 +53,25 @@ relatedLinks:
 1. **Cursor / Windsurf 提示 `Connection failed` 或补全一直转圈**：先在 Clash Verge Rev 里开启 **TUN 模式**；如果依然偶尔卡顿，在 Cursor 设置里搜索 `HTTP/2`，尝试勾选 `Disable HTTP/2`（强制退回 HTTP/1.1 走代理往往立刻丝滑）。
 2. **Python `openai` / `anthropic` / `google-genai` SDK 报错 `APIConnectionError`**：检查当前终端是否继承了代理环境变量，或者在代码运行前显式导出 `HTTPS_PROXY=http://127.0.0.1:7897`；开启 TUN 模式后则无需每次手动设置。
 3. **注册与订阅付费 Plus / Pro 账号的网络建议**：注册和绑卡阶段尽量使用长期固定的美国或日本低负载节点，不要在付款页面中途切换国家节点，以免触发支付风控拦截。
+
+
+---
+
+## 四、Clash Verge Rev 专属 AI 分流规则片段（复制即用）
+
+如果你想把所有主流 AI 工具统一归入一个独立的 `AI` 策略组（长期固定指向日本或美国节点），可以在 Clash Verge Rev 的「全局扩展覆写（Merge）」里追加以下规则：
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,openai.com,AI
+  - DOMAIN-SUFFIX,chatgpt.com,AI
+  - DOMAIN-SUFFIX,oaistatic.com,AI
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI
+  - DOMAIN-SUFFIX,anthropic.com,AI
+  - DOMAIN-SUFFIX,claude.ai,AI
+  - DOMAIN-SUFFIX,gemini.google.com,AI
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI
+  - DOMAIN-SUFFIX,perplexity.ai,AI
+```
+
+配置完成后，日常刷网页继续用低延迟香港节点，所有 AI 对话与编程插件自动走你指定的日本/美国节点，彻底告别地区拦截与频繁验证。

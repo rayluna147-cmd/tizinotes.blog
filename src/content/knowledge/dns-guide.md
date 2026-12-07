@@ -74,3 +74,20 @@ dns:
 ```
 
 - **核心原理**：国内域名走加密 DoH（阿里/腾讯公共 DNS）秒出就近 CDN 节点，海外域名交给远端节点或 Cloudflare/Google DoH 解析，同时通过 `fake-ip-filter` 放行局域网设备与 Windows 网络连通性检测，既快又干净。
+
+
+---
+
+## 四、改完 DNS 配置不生效？各系统一键刷新 DNS 缓存命令
+
+很多时候你已经在客户端里改好了 `Fake-IP` 或 `fake-ip-filter`，但浏览器依然记着刚才那个错误的旧 IP。按系统运行下面一条命令清掉本地 DNS 缓存，立刻生效：
+
+- **Windows（PowerShell / CMD）**：
+  ```powershell
+  ipconfig /flushdns
+  ```
+- **macOS（终端）**：
+  ```bash
+  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+  ```
+- **Chrome / Edge 浏览器内部缓存**：在地址栏打开 `chrome://net-internals/#dns`，点击 **Clear host cache** 按钮。
